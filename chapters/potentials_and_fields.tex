@@ -1,0 +1,194 @@
+\chapter{Các thế và các trường}
+\section{Phương pháp xây dựng theo thế}
+\subsection{Thế vô hướng và thế vector}
+Trong chương này, ta sẽ đi tìm nghiệm tổng quát của hệ phương trình Maxwell,
+\begin{align}
+\text{(i)} &\quad \nabla \cdot \mathbf{E} = \frac{\rho}{\epsilon}, \\
+\text{(ii)} &\quad \nabla \cdot \mathbf{B} = 0, \\
+\text{(iii)} &\quad \nabla \times \mathbf{E} = -\frac{\partial \mathbf{B}}{\partial t}, \\
+\text{(iv)} &\quad \nabla \times \mathbf{B} = \mu_0 \vec{J} + \mu_0\epsilon_0\frac{\partial \mathbf{E}}{\partial t}.
+\end{align}
+Trong đó $\rho(\vec{r}, t)$ và $\vec{J}(\vec{r}, t)$ là các nguồn sinh ra trường, các trường $\vec{E}(\vec{r}, t)$ và $\vec{B}(\vec{r}, t)$ sẽ là gì?
+Trong trường hợp trường tĩnh, định luật Coulomb và định luật Bio-Savart sẽ cho ta câu trả lời.
+Tuy nhiên, ta muốn tìm được nghiệm trong cả trường hợp không tĩnh.
+
+Đây là một bài toán khó, và việc bắt đầu với các thế sẽ đơn giản hơn rất nhiều.
+Trong trường tĩnh $\nabla \times \vec{E} = \vec{0}$, điều này giúp ta có thể viết $\vec{E} = -\nabla V$.
+Song, trong trường không tĩnh thì viết như trên là không được phép vì $\nabla \times \vec{E} \neq 0$ nhưng $\nabla \cdot \vec{B}$ vẫn bằng $0$, do đó:
+\begin{equation*}
+\vec{B} = \nabla \times \vec{A},
+\end{equation*}
+thay nó vào phương trình (iii) ở trên
+\begin{equation*}
+\nabla \times \vec{E} = -\frac{\partial}{\partial t}(\nabla \times \vec{A}) \Leftrightarrow \nabla \times \left(\vec{E} + \frac{\partial\vec{A}}{\partial t}\right) = \vec{0},
+\end{equation*}
+từ đây ta suy ra được:
+\begin{equation*}
+\vec{E} + \frac{\partial \vec{A}}{\partial t} = -\nabla V.
+\end{equation*}
+Biểu diễn $\vec{E}$ theo các thế $V$ và $\vec{A}$
+\begin{equation}
+\vec{E} = -\nabla V - \frac{\partial \vec{A}}{\partial t}
+\end{equation}
+Với cách biểu diễn các trường $\vec{E}, \vec{B}$ theo các thế $V, \vec{A}$ như ta làm ở trên tự động thỏa mãn các phương trình (ii) và (iii).
+Còn các phương trình (i) và (iv) thì sao? Ta thay chúng vào phương trình (i) và thu được:
+\begin{equation}
+\nabla^2 V + \frac{\partial}{\partial t}(\nabla \cdot \vec{A}) = -\frac{\rho}{\epsilon_0}, \label{eq:PNF_1_6}
+\end{equation}
+tương tự với phương trình (iv)
+\begin{equation*}
+\nabla(\nabla \cdot \vec{A}) - \nabla^2 \vec{A} = \mu_0\vec{J} - \mu_0\epsilon_0 \nabla\left(\frac{\partial V}{\partial t}\right) - \mu_0 \epsilon_0 \frac{\partial^2 \vec{A}}{\partial t^2},
+\end{equation*}
+sắp xếp các số hạng lại một tí
+\begin{equation}
+\left(\nabla^2 \vec{A} - \mu_0\epsilon_0 \frac{\partial^2 \vec{A}}{\partial t^2}\right) - \nabla\left(\nabla \cdot \vec{A} + \mu_0\epsilon_0\frac{\partial V}{\partial t}\right) = -\mu_0 \vec{J} \label{eq:PNF_1_7}
+\end{equation}
+Có thể thấy rằng các phương trình \eqref{eq:PNF_1_6} và \eqref{eq:PNF_1_7} chứa mọi thông tin của hệ phương trình Maxwell.
+Nói cách khác, từ 4 hệ phương trình Maxwell ta đã biến chúng chỉ còn 2 hệ phương trình.
+\subsection{Các phép biến đổi Gauge}
+Ta thấy rằng hai phương trình trên trông rất rối rắm.
+Chúng ta đã giảm số lượng các biến cần tìm từ $6$ -- tìm $\vec{E}$ và $\vec{B}$ (mỗi cái có 3 thành phần) -- xuống $4$: $V$ là một, $\vec{A}$ là $3$.
+Đồng thời, hai phương trình trên không xác định duy nhất một thế $V$ và $\vec{A}$ duy nhất,
+do đó ta có thể thêm vào các ràng buộc tùy ý miễn là không ảnh hưởng đến $\vec{E}$ và $\vec{B}$.
+
+Giả sử ta có hai cặp các thế, $(V, \vec{A})$ và $(V', \vec{A}')$, mà chúng đều cho cùng điện trường và từ trường.
+Các thế này có thể khác nhau như thế nào? Ta có
+\[
+\vec{A}' = \vec{A} + \bm{\alpha}, \ V' = V + \beta.
+\]
+Vì cả $\vec{A}'$ và $\vec{A}$ đều cho cùng một cảm ứng từ $\vec{B}$, nên rot của chúng phải bằng nhau, vậy
+\[
+\nabla \times \bm{\alpha} = \vec{0} \implies \bm{\alpha} = \nabla \lambda
+\]
+Vì cả $(V, \vec{A})$ và $(V', \vec{A}')$ đều cho cùng một điện trường $\vec{E}$, và do đó
+\[
+\nabla \beta + \frac{\partial \bm{\alpha}}{\partial t} = \vec{0} \implies \nabla\left(\beta + \frac{\partial \lambda}{\partial t}\right) = \vec{0}.
+\]
+Biểu thức bên trong ngoặc phải không phụ thuộc vào vị trí (nhưng nó vẫn có thể phụ thuộc vào thời gian), đặt nó là $k(t)$:
+\[
+k(t) = \beta + \frac{\partial \lambda}{\partial t} \implies \beta = -\frac{\partial \lambda}{\partial t} + k(t).
+\]
+Thực chất ta có thể đưa $k(t)$ vào $\lambda$ luôn, bằng cách đặt lại $\lambda$ như sau:
+\[
+\lambda \coloneq \lambda + \int_0^t k(t')dt',
+\]
+việc đưa $k(t)$ vào $\lambda$ như này không ảnh hưởng đến $\nabla \lambda$. Khi đó ta có được
+\begin{equation}
+\begin{aligned}
+& \vec{A}' = \vec{A} + \nabla \lambda, \\
+& V' = V - \frac{\partial \lambda}{\partial t}.
+\end{aligned}
+\end{equation}
+Như vậy, với bất kỳ hàm vô hướng $\lambda(\vec{r}, t)$ nào, ta có thể cộng $\nabla \lambda$ vào $\vec{A}$, đồng thời trừ $\partial \lambda/\partial t$ vào $V$ mà không ảnh hưởng đến các đại lượng vật lý $\vec{E}$ và $\vec{B}$.
+Những phép biến đổi đó được gọi là \textbf{phép biến đổi Gauge}.
+\subsection{Coulomb gauge và Lorenz gauge}
+\textbf{Coulomb gauge}. Tương tự như trong trường từ tĩnh, ta cho
+\begin{equation}
+\nabla \cdot \vec{A} = 0
+\end{equation}
+Khi đó phương trình \eqref{eq:PNF_1_6} trở thành
+\begin{equation}
+\nabla^2V = -\frac{\rho}{\epsilon_0}.
+\end{equation}
+Đây là phương trình Poisson mà ta gặp ở trường tĩnh điện,
+và ta biết cách giải phương trình này (đặt điện thế tại vô cùng bằng 0):
+\begin{equation}
+V(\vec{r}, t) = \frac{1}{4\pi\epsilon_0}\int \frac{\rho(\vec{r}', t)}{4\pi \lvert \vec{r} - \vec{r}' \rvert} dV'.
+\end{equation}
+Có một điều rất kỳ lạ về thế vô hướng trong Coulomb gauge: Nó được xác định bởi phân bố điện tích tại \textit{thời điểm hiện tại},
+vì thay vì là một phương trình \textit{sóng} nó lại là một phương trình \textit{Poisson}.
+Nếu ta thay đổi vị trí của một electron trong hệ quy chiếu phòng thí nghiệm, thì điện thế $V$ trên mặt trăng ngay lập tức thay đổi.
+Điều này nghe có vẻ mâu thuẫn với thuyết tương đối, khi mà không cho phép việc truyền tin nhanh hơn tốc độ ánh sáng $c$.
+Vấn đề là $V$ bản thân nó không phải là một đại lượng vật lý đo đạc được -- đại lượng mà người trên mặt trăng chỉ có thể đo được là điện trường $\vec{E}$, tương tự với thế vector $\vec{A}$.
+\[
+\vec{E} = -\nabla V - \frac{\partial \vec{A}}{\partial t}
+\]
+Có thể thấy rằng mặc dù $\nabla V$ là tức thời thay đổi khi $\rho$ thay đổi nhưng $\vec{A}$ thì không.
+Do đó $\vec{E}$ vẫn phải chờ một khoảng thời gian để thông tin đến rồi mới thay đổi.
+
+Cái lợi của Coulomb gauge là thế vô hướng $V$ sẽ tính rất dễ dàng, ngược lại bất lợi của nó là thế vector $\vec{A}$ bây giờ sẽ rất khó tính.
+Phương trình vi phân của thế vector $\vec{A}$ bây giờ sẽ có dạng:
+\begin{equation}
+\nabla^2\vec{A} - \mu_0\epsilon_0\frac{\partial^2 \vec{A}}{\partial t^2} = -\mu_0\vec{J} + \mu_0\epsilon_0\nabla\left(\frac{\partial V}{\partial t}\right)
+\end{equation}
+\textbf{Lorenz gauge}. Trong hệ này ta chọn
+\begin{equation}
+\nabla \cdot \vec{A} = -\mu_0\epsilon_0 \frac{\partial V}{\partial t},
+\end{equation}
+khi đó phương trình \eqref{eq:PNF_1_7} sẽ có dạng như sau
+\begin{equation}
+\nabla^2 \vec{A} - \mu_0\epsilon_0\frac{\partial^2 \vec{A}}{\partial t^2} = -\mu_0\vec{J}.
+\end{equation}
+Trong khi phương trình \eqref{eq:PNF_1_6} sẽ là
+\begin{equation}
+\nabla^2V - \mu_0\epsilon_0\frac{\partial^2V}{\partial t^2} = -\frac{\rho}{\epsilon_0}.
+\end{equation}
+Ưu điểm của Lorenz gauge là nó xem $V$ và $\vec{A}$ cùng "đẳng cấp" với nhau, với cùng một toán tử
+\begin{equation}
+\square^2 = \nabla^2 - \mu_0\epsilon_0\frac{\partial^2}{\partial t^2}
+\end{equation}
+được gọi là \textbf{toán tử d'Alembert} xuất hiện trong cả hai phương trình
+\begin{equation}
+\begin{aligned}
+& \square^2V = -\frac{\rho}{\epsilon_0} \\
+& \square^2\vec{A} = -\mu_0\vec{J} \label{eq:PNF_11_17}
+\end{aligned}
+\end{equation}
+Cách xem $V$ và $\vec{A}$ cùng "đẳng cấp" như này là cực kì có ích trong thuyết tương đối hẹp,
+nơi mà toán tử d'Alembert là tổng quát hóa của toán tử Laplace, và các phương trình \eqref{eq:PNF_11_17} có thể xem là phiên bản 4 chiều của phương trình Poisson.
+Tương tự, phương trình sóng thuần nhất $\square^2f = 0$ có thể xem là phiên bản 4 chiều của phương trình Laplace.
+Trong Lorenz gauge, $V$ và $\vec{A}$ thỏa mãn \textbf{phương trình sóng không thuần nhất}.
+Từ đây về sau, ta chỉ sử dụng Lorenz gauge, và toàn bộ điện động lực học quy về bài toán \textit{giải phương trình sóng không thuần nhất với một nguồn phát nào đó}.
+\subsection{định luật lực Lorentz dưới dạng các thế}
+Ta sẽ biểu diễn định luật lực Lorentz thông qua các thế:
+\begin{equation}
+\vec{F} = \frac{d\vec{p}}{dt} = q(\vec{E} + \vec{v} \times \vec{B}) = q\left(-\nabla V - \frac{\partial\vec{A}}{\partial t} + \vec{v} \times (\nabla \times \vec{A})\right)
+\end{equation}
+trong đó $\vec{p} = m\vec{v}$ là động lượng của hạt. Lại có
+\[
+\nabla (\vec{v} \cdot \vec{A}) = \vec{v} \times (\nabla \times \vec{A}) + (\vec{v} \cdot \nabla)\vec{A},
+\]
+$\vec{v}$, vận tốc của hạt là hàm của thời gian nhưng không là hàm của vị trí.
+Chi tiết hơn, ở đây ta đang xét "một" hạt duy nhất và đang di chuyển trên một quỹ đạo xác định $\vec{r}_p(t)$
+\[
+\vec{v} = \frac{d\vec{r}_p}{dt} = \vec{v}(\vec{r}_p(t)).
+\]
+Do đó
+\begin{equation}
+\frac{d\vec{p}}{dt} = -q\left(\frac{\partial \vec{A}}{\partial t} + (\vec{v} \cdot \nabla)\vec{A} + \nabla (V - \vec{v} \cdot \vec{A})\right).
+\end{equation}
+Trong đó
+\[
+\left(\frac{\partial \vec{A}}{\partial t} + (\vec{v} \cdot \vec{A})\right)
+\]
+được gọi là \textbf{convective derivative} (đạo hàm vật chất?) của $\vec{A}$, và được viết là $d\vec{A}/dt$ (đạo hàm toàn phần).
+Nó biểu thị tốc độ thay đổi theo thời gian của $\vec{A}$ tại vị trí (đang chuyển động) của hạt.
+Ví dụ tại thời điểm $t$ hạt đang ở vị trí $\vec{r}$, có thế vector là $\vec{A}(\vec{r}, t)$;
+sau một khoảng thời gian $dt$ hạt ở vị trí $\vec{r} + \vec{v}dt$, có thế vector là $\vec{A}(\vec{r} + \vec{v}dt, t + dt)$.
+Sự thay đổi của thế vector $\vec{A}$ là
+\[
+\begin{aligned}
+d\vec{A} & = \vec{A}(\vec{r} + \vec{v}dt, t + dt) - \vec{A}(\vec{r}, t) \\
+& = \left(\frac{\partial \vec{A}}{\partial x}\right)(v_xdt) + \left(\frac{\partial \vec{A}}{\partial y}\right)(v_ydt) + \left(\frac{\partial \vec{A}}{\partial z}\right)(v_zdt) + \left(\frac{\partial \vec{A}}{\partial t}\right)(dt),
+\end{aligned}
+\]
+vậy
+\begin{equation}
+\frac{d\vec{A}}{dt} = \frac{\partial \vec{A}}{\partial t} + (\vec{v} \cdot \nabla)\vec{A}.
+\end{equation}
+Bây giờ, định luật lực Lorentz sẽ được biểu diễn lại thành:
+\begin{equation}
+\frac{d}{dt}(\vec{p} + q\vec{A}) = -\nabla(q(V - \vec{v}\cdot \vec{A})).
+\end{equation}
+Điều này gợi nhớ đến công thức trong cơ học, áp dụng cho chuyển động của một hạt có thế năng $U$ là một hàm theo vị trí:
+\[
+\frac{d\vec{p}}{dt} = -\nabla U.
+\]
+Đóng vai trò là $\vec{p}$ bây giờ là động lượng suy rộng (hay động lượng chính tắc)
+\begin{equation}
+\vec{p}_{can} = \vec{p} + q\vec{A}
+\end{equation}
+trong khi phần $U$ được thay thế bằng đại lượng phụ thuộc vào vận tốc
+\begin{equation}
+U_{vel} = q(V - \vec{v} \cdot \vec{A}).
+\end{equation}

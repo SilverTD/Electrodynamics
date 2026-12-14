@@ -1,0 +1,224 @@
+\chapter{Các định luật bảo toàn}
+\section{Điện tích và năng lượng}
+\subsection{Phương trình liên tục}
+Định luật bảo toàn điện tích chính xác nói lên điều ?
+Tổng điện tích của toàn vũ trụ là bảo toàn? Đúng, ta gọi đấy là định luật bảo toàn điện tích \textbf{toàn cục}.
+Nhưng định luật bảo toàn điện tích \textbf{cục bộ} là một mệnh đề mạnh hơn rất nhiều: Nếu điện tích trong một vùng bất kỳ thay đổi thì sẽ có lượng điện tích tương ứng đi ra khỏi bề mặt bao quanh vùng đấy.
+
+Điện tích trong một thể tích $\mathcal{V}$ là:
+\begin{equation}
+Q(t) = \int_\mathcal{V} \rho(\vec{r}, t) dV
+\end{equation}
+và dòng điện đi ra tại biên của mặt $\mathcal{S}$ là $\oint_\mathcal{S} \vec{J} \cdot d\vec{a}$,
+vậy theo định luật bảo toàn điện tích cục bộ, ta có:
+\begin{equation}
+\frac{dQ}{dt} = -\oint_\mathcal{S}\vec{J} \cdot d\vec{a}
+\end{equation}
+Mặt khác, theo định lý Gauss:
+\begin{equation}
+\int_\mathcal{V} \frac{\partial \rho}{\partial t}dV = -\int_\mathcal{V} \nabla \cdot \vec{J} dV
+\end{equation}
+Từ đây ta tìm được phương trình liên tục dạng vi phân:
+\begin{equation}
+\nabla \cdot \vec{J} = -\frac{\partial \rho}{\partial t}
+\end{equation}
+Phương trình liên tục này là một ràng buộc đối với $\rho, \ \vec{J}$, chúng không thể là các hàm tùy ý -- chúng vẫn phải tuân theo định luật bảo toàn điện tích.
+\subsection{Định lý Poynting}
+Ở các chương trước, ta thấy rằng công cần thiết để tạo ra một phân bố điện tích tĩnh trong không gian (chống lại lực Coloumb giữa các điện tích) là:
+\[
+W_e = \frac{\epsilon_0}{2}\int E^2 dV
+\]
+trong đó $\vec{E}$ là vector cường độ điện trường toàn phần sau khi hệ đã được thiết lập.
+Tương tự, công cần thiết để có được dòng điện (chống lại suất điện động tự cảm) là:
+\[
+W_m = \frac{1}{2\mu_0}\int B^2 dV
+\]
+trong đó $\vec{E}$ là vector cảm ứng từ toàn phần sau khi hệ đã được thiết lập.
+Do đó, có thể thấy năng lượng toàn phần được lưu trữ trong trường điện từ trong một đơn vị thể tích là:
+\begin{equation}
+u = \frac{1}{2}\left(\epsilon_0 E^2 + \frac{1}{\mu_0}B^2\right)
+\end{equation}
+Trong chương này, ta sẽ xây dựng định luật bảo toàn năng lượng cho trường điện từ.
+
+Giả sử ta có một cấu hình dòng điện và điện tích nào đó, mà tại thời điểm $t$ sinh ra $\vec{E}$ và $\vec{B}$.
+Trong khoảng thời gian vô cùng bé $dt$ tiếp theo, các điện tích di chuyển một chút. Công mà lực điện từ sinh lên một điện tích $q$ là:
+\[
+dW = \vec{F} \cdot d\vec{l} = q(\vec{E} + \vec{v} \times \vec{B}) \cdot \vec{v}dt = q\vec{E} \cdot \vec{v}dt
+\]
+thay $q \to \rho dV, \ \rho \vec{v} \to \vec{J}$, vậy công suất của lực điện từ tác dụng lên toàn bộ điện tích trong một thể tích $\mathcal{V}$ là:
+\[
+\frac{dW}{dt} = \int_\mathcal{V} (\vec{E} \cdot \vec{J})dV
+\]
+Ta sẽ biểu diễn $\vec{E} \cdot \vec{J}$ theo $\vec{E}, \ \vec{B}$. Sử dụng định luật Ampere - Maxwell để khử $\vec{J}$:
+\[
+\vec{E} \cdot \vec{J} = \frac{1}{\mu_0}\vec{E} \cdot (\nabla \times \vec{B}) - \epsilon_0 \vec{E} \cdot \frac{\partial \vec{E}}{\partial t}
+\]
+Mặt khác ta có:
+\[
+\nabla \cdot (\vec{E} \times \vec{B}) = \vec{B}\cdot (\nabla \times \vec{E}) - \vec{E} \cdot (\nabla \times \vec{B})
+\]
+lại có:
+\[
+\nabla \times \vec{E} = -\frac{\partial \vec{B}}{\partial t}
+\]
+Thay vào và có được:
+\[
+\vec{E} \cdot \vec{J} = -\frac{\partial}{\partial t}\left(\frac{\epsilon_0 E^2}{2} + \frac{B^2}{2\mu_0}\right) - \frac{1}{\mu_0}\nabla \cdot (\vec{E} \times \vec{B})
+\]
+Cuối cùng thay vào tích phân ở trên:
+\[
+\begin{aligned}
+\frac{dW}{dt} & = \int_\mathcal{V} \left(-\frac{\partial}{\partial t}\left(\frac{\epsilon_0 E^2}{2} + \frac{B^2}{2\mu_0}\right) - \frac{1}{\mu_0}\nabla \cdot (\vec{E} \times \vec{B})\right)dV \\
+& = \int_\mathcal{V} -\frac{\partial}{\partial t}\left(\frac{\epsilon_0 E^2}{2} + \frac{B^2}{2\mu_0}\right)dV - \frac{1}{\mu_0} \int_\mathcal{V} \nabla \cdot (\vec{E} \times \vec{B})dV \\
+& = -\frac{d}{dt} \int_\mathcal{V} \left(\frac{\epsilon_0 E^2}{2} + \frac{B^2}{2\mu_0}\right)dV - \frac{1}{\mu_0} \oint_\mathcal{S} (\vec{E} \times \vec{B}) \cdot d\vec{a}
+\end{aligned}
+\]
+Vậy ta đã thu được \textbf{định lý Poynting}:
+\begin{equation}
+\frac{dW}{dt} = -\frac{d}{dt} \int_\mathcal{V} \left(\frac{\epsilon_0 E^2}{2} + \frac{B^2}{2\mu_0}\right)dV - \frac{1}{\mu_0} \oint_\mathcal{S} (\vec{E} \times \vec{B}) \cdot d\vec{a}
+\end{equation}
+Số hạng thứ nhất ở vế phải là tổng năng lượng được lưu trữ bên trong trường điện từ,
+số hạng thứ hai là lượng năng lượng được truyền qua một bề mặt kín bao quanh vùng thể tích ta đang xét bởi trường điện từ.
+
+Định lý Poynting phát biểu rằng, \textit{Công sinh lên điện tích bởi các lực điện từ tác dụng lên điện tích là bằng với sự giảm năng lượng được lưu trữ trong trường điện từ, trừ đi phần năng lượng đã lan truyền ra khỏi bề mặt kín.}
+
+Năng lượng lan truyền bởi các trường, trên một đơn vị thời gian, trên một đơn vị diện tích được gọi là \textbf{vector Poynting}:
+\begin{equation}
+\vec{S} = \frac{1}{\mu_0}(\vec{E} \times \vec{B})
+\end{equation}
+Ta cũng có thể biểu diễn lại định lý Poynting như sau:
+\begin{equation}
+\frac{dW}{dt} = -\frac{d}{dt} \int_\mathcal{V} udV - \oint_\mathcal{S} \vec{S} \cdot d\vec{a}
+\end{equation}
+Giả sử không gian ta xét không có điện tích, do đó không tồn tại công của lực điện từ. Vì thế ta có:
+\[
+\int_\mathcal{V} \frac{\partial u}{\partial t} dV = -\oint_\mathcal{S} \vec{S} \cdot d\vec{a} = -\int_\mathcal{V} (\nabla \cdot \vec{S}) dV
+\]
+và có được:
+\begin{equation}
+\nabla \cdot \vec{S} = - \frac{\partial u}{\partial t}
+\end{equation}
+Phương trình trên cũng được gọi là phương trình liên tục cho năng lượng điện từ.
+Một cách tổng quát, năng lượng trường điện từ là \textbf{không bảo toàn}.
+\section{Động lượng ẩn}
+\subsection{Định luật 3 Newton trong điện động lực học}
+Định luật 3 Newton có thể bị vi phạm trong điện động lực học.
+Thật vậy, nếu xét 2 điện tích chuyển động vuông góc nhau thì lực Lorentz giữa chúng sẽ không tuân theo định luật 3 Newton,
+tại sao như thế? Thật ra, định luật 3 Newton là một hệ quả của định luật bảo toàn động lượng,
+bên trong trường điện từ tồn tại một động lượng ẩn mà ta quên xét đến nó.
+Nếu ta xét đến động lượng ẩn này thì định luật bảo toàn động lượng vẫn được thỏa mãn.
+\subsection{Tensor ứng suất Maxwell}
+Lực điện từ tổng cộng tác dụng lên tổng điện tích bên trong một vùng thể tích $\mathcal{V}$ là:
+\begin{equation}
+\vec{F} = \int_\mathcal{V} (\vec{E} + \vec{v} \times \vec{B})\rho dV = \int_\mathcal{V} (\rho\vec{E} + \vec{v} \times \vec{B})dV
+\end{equation}
+do đó \textit{lực trên một đơn vị thể tích} là:
+\begin{equation}
+\vec{f} = \rho \vec{E} + \vec{J} \times \vec{B}
+\end{equation}
+Như trước, ta biểu diễn vế phải theo các trường $\vec{E}, \vec{B}$ và loại bỏ các nguồn $\rho, \vec{J}$:
+\[
+\vec{f} = \epsilon_0\vec{E}(\nabla \cdot \vec{E}) + \left(\frac{1}{\mu_0}(\nabla \times \vec{B}) - \epsilon_0\frac{\partial \vec{E}}{\partial t}\right) \times \vec{B}
+\]
+Mặt khác, ta có:
+\[
+\begin{aligned}
+\frac{\partial}{\partial t}(\vec{E} \times \vec{B}) & = \frac{\partial \vec{E}}{\partial t} \times \vec{B} + \vec{E} \times \frac{\partial \vec{B}}{\partial t} \\
+& = \frac{\partial \vec{E}}{\partial t} \times \vec{B} - \vec{E} \times (\nabla \times \vec{E}) \\
+\end{aligned}
+\]
+\[
+\implies \frac{\partial \vec{E}}{\partial t} \times \vec{B} = \frac{\partial}{\partial t}(\vec{E} \times \vec{B}) + \vec{E} \times (\nabla \times \vec{E})
+\]
+thay vào bên trên và có được:
+\[
+\vec{f} = \epsilon_0\left((\nabla \cdot \vec{E})\vec{E} - \vec{E} \times (\nabla \times \vec{E})\right) + \frac{1}{\mu_0}(\nabla \times \vec{B}) \times \vec{B} - \epsilon_0 \frac{\partial}{\partial t}(\vec{E} \times \vec{B})
+\]
+Để làm mọi thứ đối xứng hơn, ta sẽ thêm vào thành phần $\vec{B}(\nabla \cdot \vec{B})$, vì vốn dĩ $\nabla \cdot \vec{B} = 0$ nên thêm vào cũng chẳng ảnh hưởng gì.
+Ta có:
+\[
+\begin{aligned}
+& \nabla (E^2) = \nabla (\vec{E} \cdot \vec{E}) = 2(\vec{E} \cdot \nabla)\vec{E} + 2\vec{E} \times (\nabla \times \vec{E}) \\
+& \implies \vec{E} \times (\nabla \times \vec{E}) = \frac{1}{2}\nabla (E^2) - (\vec{E} \cdot \nabla)\vec{E}
+\end{aligned}
+\]
+Tương tự với $\vec{B}$ ta cũng có:
+\[
+\vec{B} \times (\nabla \times \vec{B}) = \frac{1}{2}\nabla (B^2) - (\vec{B} \cdot \nabla)\vec{B}
+\]
+thay vào bên trên ta được:
+\[
+\begin{aligned}
+\vec{f} & = \epsilon_0 \left((\nabla \cdot \vec{E})\vec{E} - \frac{1}{2}\nabla(E^2) + (\vec{E} \cdot \nabla)\vec{E}\right) - \frac{1}{\mu_0} \left(\frac{1}{2}\nabla(B^2) - (\vec{B} \cdot \nabla)\vec{B}\right) \\
+& \quad - \epsilon_0 \frac{\partial}{\partial t}(\vec{E} \times \vec{B}) + (\nabla \cdot \vec{B})\vec{B}, \ \leftarrow \ \text{Ta thêm} \ (\nabla \cdot \vec{B})\vec{B} \ \text{vào đây không ảnh hưởng gì} \\
+& = \epsilon_0((\nabla \cdot \vec{E})\vec{E} + (\vec{E} \cdot \nabla)\vec{E}) + \frac{1}{\mu_0}((\nabla \cdot \vec{B})\vec{B} + (\vec{B} \cdot \nabla)\vec{B}) \\
+& \quad - \nabla(\frac{\epsilon_0 E^2}{2} + \frac{B^2}{2\mu_0}) - \epsilon_0\frac{\partial}{\partial t}(\vec{E} \times \vec{B})
+\end{aligned}
+\]
+Vậy cuối cùng ta có được biểu thức của lực điện từ trên một đơn vị thể tích biểu diễn theo $\vec{E}, \vec{B}$:
+\begin{equation}
+\begin{aligned}
+\vec{f} & = \epsilon_0((\nabla \cdot \vec{E})\vec{E} + (\vec{E} \cdot \nabla)\vec{E}) + \frac{1}{\mu_0}((\nabla \cdot \vec{B})\vec{B} + (\vec{B} \cdot \nabla)\vec{B}) \\
+& \quad - \nabla(\frac{\epsilon_0 E^2}{2} + \frac{B^2}{2\mu_0}) - \epsilon_0\frac{\partial}{\partial t}(\vec{E} \times \vec{B})
+\end{aligned}
+\end{equation}
+Để đơn giản biểu thức trên, ta đưa vào một khái niệm mới là \textbf{Tensor ứng suất Maxwell}:
+\begin{equation}
+T_{ij} = \epsilon_0\left(E_i E_j - \frac{1}{2}\delta_{ij}E^2\right) + \frac{1}{\mu_0}\left(B_i B_j - \frac{1}{2}\delta_{ij}B^2\right)
+\end{equation}
+Các chỉ số $i, j$ tương ứng với các tọa độ $x, y, z$, do đó Tensor ứng suất Maxwell có tổng cộng 9 thành phần.
+Hàm Kronecker delta $\delta_{ij}$ bằng $1$ khi $i = j$ và bằng $0$ khi ngược lại.
+
+Ta kí hiệu tensor này là $\overleftrightarrow{\mathbf{T}}$,
+ta có thể nhân vô hướng tensor với một vector $\vec{a}$ bất kỳ vào bên trái hoặc bên phải và cho ra một vector:
+\[
+(\vec{a} \cdot \overleftrightarrow{\mathbf{T}})_j = \sum_{i = x,y,z} a_i T_{ij}, \ (\overleftrightarrow{\mathbf{T}} \cdot \vec{a})_j = \sum_{i = x,y,z} T_{ji} a_i
+\]
+Ta cũng thể lấy divergence của tensor, thành phần thứ $j$ của nó sẽ được biểu diễn là:
+\[
+\begin{aligned}
+(\nabla \cdot \overleftrightarrow{\mathbf{T}})_j & = \epsilon_0 \left((\nabla \cdot \vec{E})E_j + (\vec{E} \cdot \nabla)E_j - \frac{1}{2}\nabla_j E^2\right) \\
+& + \frac{1}{\mu_0}\left((\nabla \cdot \vec{B})B_j + (\vec{B} \cdot \nabla)B_j - \frac{1}{2}\nabla_j B^2\right)
+\end{aligned}
+\]
+Vậy nên lực điện từ trên một đơn vị thể tích mà đã tìm được ở trên có thể được viết lại theo tensor ứng suất Maxwell:
+\begin{equation}
+\vec{f} = \nabla \cdot \overleftrightarrow{\mathbf{T}} - \epsilon_0 \mu_0 \frac{\partial \vec{S}}{\partial t}
+\end{equation}
+Lực điện từ toàn phần tác dụng lên các điện tích bên trong một vùng thể tích $\mathcal{V}$ là:
+\begin{equation}
+\vec{F} = \oint_\mathcal{S} \overleftrightarrow{\mathbf{T}} \cdot d\vec{a} - \epsilon_0 \mu_0 \frac{d}{dt}\int_\mathcal{V} \vec{S} dV
+\end{equation}
+\subsection{Định luật bảo toàn động lượng}
+Dựa theo định luật 2 Newton, ta có lực bằng biến thiên động lượng của hệ:
+\begin{equation}
+\vec{F} = \frac{d\vec{p}_\text{mech}}{dt} = - \epsilon_0 \mu_0 \frac{d}{dt}\int_\mathcal{V} \vec{S} dV + \oint_\mathcal{S} \overleftrightarrow{\mathbf{T}} \cdot d\vec{a},
+\end{equation}
+trong đó $\vec{p}_\text{mech}$ là tổng động lượng cơ học ($\sum m_i \vec{v}_i$) của các hạt trong thể tích $\mathcal{V}$ \footnote{Để tránh phức tạp, ta giả sử các hạt không ra hoặc vào thể tích $\mathcal{V}$.}.
+Tích phân đầu tiên ở vế phải biểu diễn \textit{động lượng của trường điện từ}:
+\begin{equation}
+\vec{p} = \mu_0 \epsilon_0 \int_\mathcal{V} \vec{S} dV,
+\end{equation}
+trong khi đó, tích phân thứ hai biểu diễn lượng động lượng chảy qua mặt $\mathcal{S}$.
+
+Mật độ động lượng trong trường điện từ được xác định là:
+\begin{equation}
+\vec{g} = \mu_0 \epsilon_0 \vec{S} = \epsilon_0(\vec{E} \times \vec{B}),
+\end{equation}
+trong khi đó, thông lượng của động lượng chảy qua một vi phân diện tích là $-\overleftrightarrow{\mathbf{T}} \cdot d\vec{a}$.
+
+Nếu động lượng cơ học trong $\mathcal{V}$ là không đổi, tức ta đang xét trong chân không thì:
+\begin{equation*}
+\begin{aligned}
+& \frac{d\vec{p}_\text{mech}}{dt} = - \epsilon_0 \mu_0 \frac{d}{dt}\int_\mathcal{V} \vec{S} dV + \oint_\mathcal{S} \overleftrightarrow{\mathbf{T}} \cdot d\vec{a} = 0 \\
+& \Leftrightarrow \epsilon_0 \mu_0 \frac{d}{dt}\int_\mathcal{V} \vec{S} dV = \oint_\mathcal{S} \overleftrightarrow{\mathbf{T}} \cdot d\vec{a} \\
+& \Leftrightarrow \int_\mathcal{V}\frac{\partial \vec{g}}{\partial t} dV = \oint_\mathcal{S} \overleftrightarrow{\mathbf{T}} \cdot d\vec{a} = \int_\mathcal{V} \nabla \cdot \overleftrightarrow{\mathbf{T}} dV \\
+\end{aligned}
+\end{equation*}
+Và ta có được phương trình liên tục của động lượng trong trường điện từ:
+\begin{equation}
+\frac{\partial \vec{g}}{\partial t} = \nabla \cdot \overleftrightarrow{\mathbf{T}}
+\end{equation}
+Có thể thấy rằng, vector Poynting đóng hai vai trò khác nhau: $\vec{S}$ bản thân nó là lượng năng lượng truyền qua một đơn vị thể tích trên một đơn vị thời gian,
+được lan truyền bởi trường điện từ. Trong khi đó, $\mu_0\epsilon_0 \vec{S}$ là động lượng trên một đơn vị thể tích được lưu trữ trong trường điện từ \footnote{Xem phân tích chi tiết hơn ở \href{https://www.feynmanlectures.caltech.edu/II_27.html}{The Feynman Lectures on Physics, Vol. 2, Field Energy and Field Momentum)}}.
+Ta cũng có điều tương tự với Maxwell Tensor.

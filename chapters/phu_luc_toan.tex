@@ -1,0 +1,128 @@
+\chapter{Một số chứng minh toán học}
+\begin{problem}[1.62 (Griffiths)]
+Ta có tích phân
+\[
+\vec a\equiv\int_S d\vec a
+\tag{1.106}
+\]
+
+\textbf{(a)} Tìm vector diện tích của một bán cầu có bán kính $R$.
+
+\textbf{(b)} Chứng minh rằng $\vec{a} = \vec{0}$ đối với mọi mặt kín.
+
+\textbf{(c)} Chứng minh rằng \(\vec a\) có cùng giá trị đối với mọi mặt có cùng đường biên.
+
+\textbf{(d)} Chứng minh rằng
+
+\[
+\boxed{
+\vec a=\frac12\oint \vec r\times d\vec l
+}
+\tag{1.107}
+\]
+
+trong đó tích phân được lấy dọc theo đường biên.
+
+\textbf{(e)} Chứng minh rằng
+
+\[
+\boxed{
+\oint (\vec c\cdot\vec r)\,d\vec l
+=\vec a\times\vec c
+}
+\tag{1.108}
+\]
+
+với mọi vector hằng $\vec{c}$.
+\end{problem}
+\begin{solution}
+\textbf{(a)}
+\[
+\vec{a} = \int_0^{2\pi} \int_0^{\pi/2} R^2 sin(\theta)d\theta d\phi \hat{r}
+\]
+Dễ thấy, bài toán có tính đối xứng trụ nên chỉ có thành phần $a_z$ không bị triệt tiêu:
+\[
+\begin{aligned}
+a_z = \vec{a} \cdot \hat{z} & = \int_0^{2\pi} \int_0^{\pi/2} R^2 sin(\theta)d\theta d\phi (\hat{r} \cdot \hat{z}) \\
+                            & = \int_0^{2\pi} \int_0^{\pi/2} R^2 sin(\theta) cos(\theta) d\theta d\phi = \pi R^2
+\end{aligned}
+\]
+\textbf{(b)}
+
+Ta sử dụng công thức sau:
+\[
+\boxed{
+        \int_{\mathcal{V}}(\nabla T)dV = \oint_{\mathcal{S}}Td\vec{a}
+}
+\]
+Cách chứng minh thì xuất phát từ định lý Gauss và đặt $\vec{v} = \vec{c}T, \ \vec{c} = \vec{\text{const}}$. Lúc này ta đặt $T = 1$ thì suy ra được điều phải chứng minh:
+\[
+\vec{a} = \oint_\mathcal{S} d\vec{a} = \vec{0}
+\]
+\textbf{(c)}
+Giả sử ta có 2 mặt có cùng đường biên, 2 mặt này sẽ tạo thành 1 mặt kín, do đó:
+\[
+\vec{a} = \oint_\mathcal{S} d\vec{a} = \vec{a}_1 + \vec{a}_2 = \vec{0} \implies \vec{a}_1 = -\vec{a}_2 
+\]
+\textbf{(e)}
+Ta tích phân từng phần vế trái của đẳng thức như sau:
+\[
+\begin{aligned}
+& \oint (\vec{c} \cdot \vec{r}) d\vec{r} = \oint \left(d((\vec{c} \cdot \vec{r})\vec{r}) - \vec{r}(\vec{c} \cdot d\vec{r})\right) = 0 - \oint \vec{r}(\vec{c}\cdot d\vec{r}) \\
+& \implies \oint (\vec{c} \cdot \vec{r}) d\vec{r} = -\oint \vec{r}(\vec{c} \cdot d\vec{r}) = \oint\left(\vec{c} \times (\vec{dr} \times \vec{r}) - d\vec{r}(\vec{c} \cdot \vec{r})\right) \\
+& \Leftrightarrow 2\oint (\vec{c} \cdot \vec{r}) d\vec{r} = \oint \left(\vec{c} \times (d\vec{r} \times \vec{r})\right) = \vec{c} \times \oint -\left(\vec{r} \times d\vec{r}\right) = \oint \left(\vec{r} \times d\vec{r}\right) \times \vec{c}
+\end{aligned}
+\]
+Mặt khác ta đã biết ở ý \textbf{(d)} là:
+\[
+\boxed{
+        \vec{a} = \frac{1}{2}\oint\vec{r} \times d\vec{r}
+}
+\]
+\[
+\begin{aligned}
+& \implies 2\oint (\vec{c} \cdot \vec{r}) d\vec{r} = 2\vec{a} \times \vec{c} \\
+& \implies \oint (\vec{c} \cdot \vec{r}) d\vec{r} = \vec{a} \times \vec{c}
+\end{aligned}
+\]
+Ta có được điều phải chứng minh.
+\end{solution}
+
+\begin{problem}[9.16 (Griffiths)]
+Giả sử ta có $Ae^{iax} + Be^{ibx} = Ce^{icx}$ với $A,B,C,a,b,c$ là các hằng số và nó đúng với mọi $x$.
+Chứng minh $A + B = C$ và $a = b = c$.
+\end{problem}
+\begin{solution}
+Ta thay trường hợp đặc biệt $x = 0$ vào đẳng thức trên và ta thu được:
+\[
+A + B = C
+\]
+Để chứng minh $a = b = c$, ta cần tìm được hai quan hệ $a = b$ và $b = c$ do đó cần tối thiểu 2 phương trình để suy ra 2 quan hệ này.
+
+Ta lấy đạo hàm 1 lần và 2 lần đẳng thức theo $x$ và thu được:
+\begin{equation}
+\begin{aligned}
+& aA^{iax} + bB^{ibx} = cC^{icx} \\
+& -a^2A^{iax} - b^2B^{ibx} = -c^2C^{icx}
+\end{aligned}
+\end{equation}
+Thay $x = 0$ vào và ta thu được:
+\begin{equation}
+\begin{aligned}
+& aA + bB = cC \\
+& -a^2A - b^2B  = -c^2C
+\end{aligned}
+\end{equation}
+Thay $C = A + B$ vào và biến đổi một tí, ta thu được:
+\begin{equation}
+\begin{aligned}
+& A(a - c) + B(b - c) = 0 \implies A(a - c) = -B(b - c)\\
+& A(a - c)(a + c) + B(b - c)(b + c) = 0
+\end{aligned}
+\end{equation}
+Thay $A(a - c)$ vào đẳng thức dưới ta được:
+\[
+-B(b - c)(a + c) + B(b - c)(b + c) = 0 \Leftrightarrow B(b - c)(b - a) = 0
+\]
+Mà $B \neq 0$ do đó chỉ có hoặc $b - c = 0$ hoặc $b - a = 0$. Từ đây dễ dàng chứng minh được $a = b = c$.
+\end{solution}

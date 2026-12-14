@@ -1,0 +1,83 @@
+\documentclass[12pt]{report}
+\usepackage[utf8]{vietnam}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{graphicx}
+\usepackage{multicol}
+\usepackage{bm}
+\usepackage{tikz}
+\usepackage{tcolorbox}
+\usepackage{tocloft}
+\usepackage{xpatch}
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage{mathtools}
+
+\usetikzlibrary{matrix,arrows.meta,positioning}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\F}{\mathbb{F}}
+
+\setlength{\parindent}{0pt}
+\setlength{\cftsecindent}{2em}
+\setlength{\parskip}{0.5\baselineskip}
+
+\setcounter{tocdepth}{1}
+% \setcounter{secnumdepth}{2}
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\cftchappresnum}{Chương~}
+\renewcommand{\cftchapaftersnum}{:}
+\renewcommand\vec{\mathbf}
+\let\oldhat\hat
+\renewcommand{\hat}[1]{\oldhat{\bm{#1}}}
+\newcommand{\term}[1]{\textit{#1}}
+
+\setlength{\cftchapnumwidth}{5.5em}
+
+\newtheorem{theorem}{Định lý}[section]
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Định nghĩa}
+\newtheorem{example}[theorem]{Ví dụ}
+\newtheorem{remark}[theorem]{Nhận xét}
+\theoremstyle{plain}
+\newtheorem{lemma}[theorem]{Bổ đề}
+\newtheorem{proposition}[theorem]{Mệnh đề}
+\newtheoremstyle{solutionstyle}
+    {6pt}       % Khoảng cách phía trên
+    {6pt}       % Khoảng cách phía dưới
+    {\normalfont} % Font nội dung
+    {}          % Thụt đầu dòng
+    {\bfseries} % Font tiêu đề
+    {.}         % Dấu sau tiêu đề
+    {\newline}  % Xuống dòng sau tiêu đề
+    {}          % Định dạng tiêu đề
+
+\theoremstyle{solutionstyle}
+\newtheorem*{solution}{Lời giải}
+
+\newtcolorbox{problem}[1][]{title=Bài~#1}
+\DeclareMathOperator{\Char}{Char}
+\DeclareMathOperator{\im}{Im}
+
+\begin{document}
+% \title{Điện động lực học}
+% \author{Châu Nguyễn Thanh Duy}
+% \maketitle
+
+% \tableofcontents
+
+\input{chapters/magnetostatics.tex}
+\input{chapters/electrodynamics.tex}
+\input{chapters/conservation_laws.tex}
+\input{chapters/electromagnetic_waves.tex}
+\input{chapters/potentials_and_fields.tex}
+\input{chapters/phu_luc_toan.tex}
+
+\end{document}

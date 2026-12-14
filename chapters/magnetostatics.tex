@@ -1,0 +1,179 @@
+\chapter{Trường từ dừng}
+
+\section{Thế vector}
+Trong trường tĩnh điện ta có tính chất $\nabla \times \vec{E} = \vec{0}$ và điều này dẫn đến $\vec{E} = -\nabla V$, thì ta có sự tương tự với trường từ dừng là $\nabla \cdot \vec{B} = 0$ và nó dẫn đến $\vec{B} = \nabla \times \vec{A}$. Trong đó ta gọi $\vec{A}$ là \textbf{thế vector} hoặc \textbf{từ thế vector}.
+
+Tất nhiên thế vector $\vec{A}$ không là duy nhất, nó có thể sai khác bởi một $\nabla \lambda$ với $\lambda$ là một đại lượng vô hướng nào đó. Ta thay $\vec{B} = \nabla \times \vec{A}$ vào $\nabla \times \vec{B} = \mu_0 \vec{J}$ (Định luật Ampere) và có được:
+\begin{equation}
+        \nabla \times (\nabla \times \vec{A}) = \nabla (\nabla \cdot \vec{A}) - \nabla^2 \vec{A} = \mu_0 \vec{J}
+\end{equation}
+Để đơn giản đẳng thức trên ta có thể chọn $\vec{A}$ thỏa mãn $\nabla \cdot \vec{A}$. Ta sẽ chứng minh việc chọn $\vec{A}$ thỏa mãn là luôn có thể thực hiện được, gọi $\vec{A}_0$ là thế vector ban đầu và nó không divergenceless. Cộng một lượng $\nabla \lambda$ vào $A_0$ ($\vec{A} = \vec{A}_0 + \nabla \lambda$) thì ta có:
+\[
+        \nabla \cdot \vec{A} = \nabla \cdot \vec{A}_0 + \nabla^2 \lambda = 0 \implies \nabla^2 \lambda = -\nabla \cdot \vec{A}_0
+\]
+Ta có thể thấy phương trình cuối cùng là một phương trình Poisson cho đại lượng $\lambda$ với nguồn phát là $-\nabla \cdot \vec{A}_0$, ta giải phương trình này tương tự như cách ta giải với trường tĩnh điện. Giả sử $\nabla \cdot \vec{A}_0 \to 0, \ \vec{r} \to \infty$ thì ta có nghiệm $\lambda$ là:
+\[
+        \lambda = \frac{1}{4\pi}\int \frac{-\nabla \cdot \vec{A}_0}{\lvert \vec{r} - \vec{r'} \rvert}dV'
+\]
+nếu $\nabla \cdot \vec{A}_0 \nrightarrow 0, \ \vec{r} \to \infty$ thì ta sẽ phải sử dụng cách khác để tìm $\lambda$, nhưng nói chung \textbf{ta luôn tìm được $\lambda$ thỏa mãn $\nabla \cdot \vec{A} = 0$}. Vậy ta có định luật Ampere lúc này là:
+\begin{equation}
+        \nabla^2 \vec{A} = -\mu_0 \vec{J}
+\end{equation}
+Đây cũng là một phương trình Poisson, nhưng với 3 thành phần của $\vec{A}$ trong hệ tọa độ Descartes. Giả sử $\vec{J} \to \vec{0}, \ \vec{r} \to \infty$ thì ta có được nghiệm của nó là:
+\begin{equation}
+        \vec{A}(\vec{r}) = \frac{\mu_0}{4\pi}\int \frac{\vec{J}(\vec{r'})}{\lvert \vec{r} - \vec{r'} \rvert}dV'
+\end{equation}
+Từ đẳng thức trên, ta có thể đoán được thế vector $\vec{A}$ có hướng hướng theo vector mật độ dòng điện $\vec{J}$.
+
+\section{Khai triển đa cực của thế vector}
+Ta có thể khai triển gần đúng của thế vector của một phân bố dòng điện nào đó tương tự như ta đã làm với phân bố điện tích. Ta sẽ khai triển Taylor thế vector $\vec{A}$ theo $1/\lvert \vec{r} - \vec{r'} \rvert$ như sau:
+\begin{equation}
+        \frac{1}{\lvert \vec{r} - \vec{r'} \rvert} = \frac{1}{\sqrt{r^2 - 2rr'\cos\alpha + r'^2}} = \frac{1}{r}\sum_{n = 0}^{\infty}\left(\frac{r'}{r}\right)^nP_n(\cos \alpha)
+\end{equation}
+Ta thay đẳng thức trên vào công thức thế vector với phân bố dòng điện:
+\begin{equation}
+\begin{aligned}
+\vec{A}(\vec{r}) & = \frac{\mu_0I}{4\pi}\int \frac{1}{\lvert \vec{r} - \vec{r'} \rvert}d\vec{l'} \\
+        & = \frac{\mu_0I}{4\pi}\int \frac{1}{r}\sum_{n = 0}^{\infty}\left(\frac{r'}{r}\right)^nP_n(\cos \alpha) d\vec{l'} \\
+        & = \frac{\mu_0I}{4\pi} \sum_{n = 0}^{\infty} \frac{1}{r^{n + 1}}\oint (r')^n P_n(\cos\alpha)d\vec{l'}
+\end{aligned}
+\end{equation}
+Khai triển chi tiết ra ta sẽ có được:
+\[
+        \vec{A}(\vec{r}) = \frac{\mu_0 I}{4\pi}\left(\frac{1}{r}\oint d\vec{l}' +
+        \frac{1}{r^2}\oint r' \cos\alpha d\vec{l'} + \frac{1}{r^3} \oint (r')^2 \left(\frac{3}{2}\cos^2\alpha - \frac{1}{2}\right)d\vec{l'} + \dots\right)
+\]
+Các số hạng khai triển lần lượt được gọi là đơn cực, lưỡng cực, tứ cực,\dots Tuy nhiên ở số hạng đầu tiên là một tích phân trên một vòng kín:
+\[
+\oint d\vec{l'} = 0
+\]
+vì thế thành phần đơn cực từ là không tồn tại, chỉ có tồn tại các thành phần lưỡng cực từ trở lên mà thôi. Vậy thành phần chiếm ưu thế nhất của khai triển đa cực trên là thành phần lưỡng cực từ:
+\[
+        \vec{A}(\vec{r}) = \frac{\mu_0 I}{4\pi r^2} \oint r' \cos\alpha d\vec{l'}  = \frac{\mu_0 I}{4\pi r^2} \oint (\hat{r} \cdot \vec{r'}) d\vec{l'} 
+\]
+Sử dụng công thức (1.108) trong bài tập 1.62 của Griffiths với $\vec{c} = \hat{r}$ thì:
+\[
+        \oint (\hat{r} \cdot \vec{r}) d\vec{l} = \vec{a} \times \hat{r} \implies \vec{A}(\vec{r}) = \frac{\mu_0 I}{4\pi r^2} (\vec{a} \times \hat{r})
+\]
+mặt khác ta có $\vec{m} = I\vec{a}$ là vector moment lưỡng cực từ, thay vào đẳng thức trên và ta có được thế vector của một moment lưỡng cực từ:
+\begin{equation}
+        \vec{A}(\vec{r}) = \frac{\mu_0 I}{4\pi r^2} (\vec{a} \times \hat{r}) = \frac{\mu_0}{4\pi} \frac{\vec{m} \times \hat{r}}{r^2}
+\end{equation}
+Bây giờ ta sẽ tính cảm ứng từ của một moment lưỡng cực, ta lấy rot đẳng thức trên:
+\[
+        \vec{B} = \nabla \times \vec{A} = \frac{\mu_0}{4\pi} \nabla \times \frac{\vec{m} \times \vec{r}}{r^3} = \frac{\mu_0}{4\pi} \nabla \times  \left(\frac{1}{r^3} \left(\vec{m} \times \vec{r}\right)\right)
+\]
+Ta xử lý phần rot:
+\[
+\nabla \times \left(\frac{1}{r^3} \left(\vec{m} \times \vec{r}\right)\right) = \frac{1}{r^3}\nabla \times (\vec{m} \times \vec{r}) + \nabla\left(\frac{1}{r^3}\right) \times (\vec{m} \times \vec{r})
+\]
+Ở số hạng đầu tiên, ta sử dụng công thức $\nabla \times (\vec{A} \times \vec{B})$ như sau:
+\[
+        \nabla \times (\vec{m} \times \vec{r}) = (\vec{r} \cdot \nabla)\vec{m} - (\vec{m} \cdot \nabla) \vec{r} + \vec{m} (\nabla \cdot \vec{r}) - \vec{r} (\nabla \cdot \vec{m})
+\]
+Số hạng thứ nhất và số hạng cuối bằng 0 vì $\vec{m} \notin \vec{r}$ (nó là một vector hằng) vậy chỉ còn lại 2 số hạng:
+\[
+\begin{aligned}
+& \vec{m}(\nabla \cdot \vec{r}) = \vec{m}\left(\frac{\partial}{\partial x}\hat{i} + \frac{\partial}{\partial y}\hat{j} + \frac{\partial}{\partial z}\hat{k}\right)(x\hat{i} + y\hat{j} + z\hat{k}) = 3\vec{m} \\
+& (\vec{m} \cdot \nabla) \vec{r} = \left(m_x\frac{\partial}{\partial x} + m_y\frac{\partial}{\partial y} + m_z\frac{\partial}{\partial z}\right)(x\hat{i} + y\hat{j} + z\hat{k}) = \vec{m} \\
+& \implies \nabla \times (\vec{m} \times \vec{r}) = -(\vec{m} \cdot \nabla) \vec{r} + \vec{m}(\nabla \cdot \vec{r}) = 2\vec{m} \\
+& \implies \frac{1}{r^3}\nabla \times (\vec{m} \times \vec{r}) = \frac{2\vec{m}}{r^3}
+\end{aligned}
+\]
+Ở số hạng thứ hai, ta có:
+\[
+\begin{aligned}
+\nabla\left(\frac{1}{r^3}\right) \times (\vec{m} \times \vec{r}) & = \frac{-3\vec{r}}{r^5} \times (\vec{m} \times \vec{r}) = \frac{-3}{r^5}\vec{r} \times (\vec{m} \times \vec{r}) = \frac{-3}{r^5}(\vec{m}(\vec{r} \cdot \vec{r}) - \vec{r} (\vec{m} \cdot \vec{r})) \\
+& = \frac{3(\vec{m} \cdot \vec{r})\vec{r}}{r^5} - \frac{3\vec{m}}{r^3}
+\end{aligned}
+\]
+Cuối cùng ta có được:
+\[
+\nabla \times \left(\frac{1}{r^3} \left(\vec{m} \times \vec{r}\right)\right) = \frac{3(\vec{m} \cdot \vec{r})\vec{r}}{r^5} - \frac{\vec{m}}{r^3}
+\]
+Vậy cảm ứng từ của một moment lưỡng cực từ là:
+\begin{equation}
+        \vec{B} = \nabla \times \vec{A} = \frac{\mu_0}{4\pi r^3}\left(\frac{3(\vec{m} \cdot \vec{r})\vec{r}}{r^2} - \vec{m}\right) = \frac{\mu_0}{4\pi r^3}\left(3(\vec{m} \cdot \hat{r})\hat{r} - \vec{m}\right)
+\end{equation}
+
+\section{Bài tập}
+\begin{solution}[Bài tập 5.25 (Griffiths)]
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{images/5.25.png}
+    \caption{Cấu hình của bài toán}
+\end{figure}
+Ta có thế vector được tính theo công thức lúc này là:
+\[
+        \vec{A} = \frac{\mu_0 I}{4\pi}\int_{z_1}^{z_2} \frac{dz'}{\lvert \vec{r} - \vec{r}'\rvert} \hat{z}
+\]
+Trong đó:
+\[
+        \lvert \vec{r} - \vec{r}'\rvert = \sqrt{s^2 + (z - z')^2}
+\]
+từ đây ta suy ra được:
+\[
+A = \frac{\mu_0 I}{4\pi}\int_{z_1}^{z_2} \frac{dz'}{\sqrt{s^2 + (z - z')^2}} = \frac{\mu_0 I}{4\pi}\int_{z_1}^{z_2} \frac{d(z'/s)}{\sqrt{1 + \left(\dfrac{z - z'}{s}\right)^2}}
+\]
+Ta cần tính nguyên hàm sau:
+\[
+\begin{aligned}
+        & \int \frac{dx}{\sqrt{1 + x^2}}dx, \ \text{Đặt} \ x = \sinh(t) \implies dx = \cosh(t), \ \cosh^2(t) - \sinh^2(t) = 1 \\ 
+        & \int \frac{dx}{\sqrt{1 + x^2}}dx = \int \frac{dt \cosh t}{\sqrt{1 + \sinh^2t}} = \int dt = t + C = arc\sinh x + C \\
+        & \implies \int_{z_1}^{z_2} \frac{d(z'/s)}{\sqrt{1 + \left(\dfrac{z - z'}{s}\right)^2}} = arc\sinh \frac{z_2 - z'}{s} - arc\sinh \frac{z_1 - z'}{s}
+\end{aligned}
+\]
+Vậy thế vector của một dòng điện hữu hạn là:
+\[
+\vec{A}(r) = \frac{\mu_0 I}{4\pi} \left(arc\sinh \frac{z_2 - z'}{r} - arc\sinh \frac{z_1 - z'}{r}\right)\hat{z}
+\]
+Bây giờ ta sẽ tính cảm ứng từ trong hệ tọa độ trụ từ thế vector này:
+\[
+\begin{aligned}
+\vec{B} & = \nabla \times \vec{A} = -\frac{\partial A}{\partial r} \hat{\Phi} = \frac{\mu_0 I}{4\pi r}\left(\frac{z_2 - z'}{\sqrt{r^2 + (z_2 - z')^2}} - \frac{z_1 - z'}{\sqrt{r^2 + (z_1 - z')^2}}\right) \hat{\Phi} \\
+& = \frac{\mu_0 I}{4\pi r}\left(\sin \theta_2 - \sin \theta_1 \right) \hat{\Phi}
+\end{aligned}
+\]
+Với $\sin \theta_1, \ \sin \theta_2$ được xác định như trong hình vẽ. Trong trường hợp dây dẫn dài vô hạn thì ta sẽ phải sử dụng cách giải khác.
+\end{solution}
+
+\begin{solution}[Bài tập 5.26 (Griffiths)]
+\textbf{a)}
+Ta có thế vector trong hệ tọa độ trụ lúc này là $\vec{A} = k\hat{\Phi}, \ (k = \text{const})$, từ đây ta suy ra được cảm ứng từ của hệ:
+\[
+        \vec{B} = \nabla \times \vec{A} = -\frac{1}{r}\frac{\partial (kr)}{\partial z}\hat{r} + \frac{1}{r}\frac{\partial (kr)}{\partial r}\hat{z} = \frac{k}{r}\hat{z}
+\]
+Theo định luật Ampere, ta suy ra được mật độ dòng của hệ:
+\[
+\begin{aligned}
+        \nabla \times \vec{B} = \mu_0 \vec{J} & \implies -\frac{\partial (k/r)}{\partial r}\hat{\Phi} = \frac{k}{r^2}\hat{\Phi} = \mu_0 \vec{J} \\
+        & \implies \vec{J} = \frac{k}{\mu_0 r^2}\hat{\Phi}
+\end{aligned}
+\]
+\textbf{b)}
+Ta có:
+\[
+\vec{B} = B(r)\hat{z}, \ \vec{A} = \frac{1}{r}\int_0^r B(r')r'dr' \hat{\Phi}
+\]
+Ta lần lượt tính div và rot của $\vec{A}$:
+\[
+\begin{aligned}
+\nabla \cdot \vec{A} & = \frac{1}{r}\frac{\partial(r A_r)}{\partial r} + \frac{1}{r}\frac{\partial A_\Phi}{\partial \Phi} + \frac{\partial A_z}{\partial z} = \frac{1}{r}\frac{\partial A_\Phi}{\partial \Phi} = 0, \ (A_\Phi \notin \Phi) \\
+\nabla \times \vec{A} & = \frac{1}{r}\frac{\partial (rA_\Phi)}{\partial r}\hat{z} = B(r)\hat{z}
+\end{aligned}
+\]
+Vậy thế vector thỏa mãn $\nabla \cdot \vec{A} = 0, \ \nabla \times \vec{A} = \vec{B}$.
+\end{solution}
+
+\begin{solution}[Bài tập 5.27 (Griffiths)]
+Ta có cảm ứng từ và thế vector lần lượt là: $\vec{B} = \vec{\text{const}}, \ \vec{A}(\vec{r}) = -1/2(\vec{r} \times \vec{B})$, ta tính div và rot của thế vector:
+\[
+\begin{aligned}
+\nabla \cdot \vec{A} & = \frac{1}{2} \nabla \cdot (\vec{B} \times \vec{r}) = \frac{1}{2}\left(\vec{r} (\nabla \times \vec{B}) - \vec{B} (\nabla \times \vec{r})\right) = 0 \\
+\nabla \times \vec{A} & = \frac{1}{2} \nabla \times (\vec{B} \times \vec{r}) = \frac{1}{2}\left(\vec{B} (\nabla \cdot \vec{r}) - \vec{r}(\nabla \cdot \vec{B}) + (\vec{r} \cdot \nabla)\vec{B} - (\vec{B} \cdot \nabla)\vec{r}\right) \\
+& = \frac{1}{2}(3\vec{B} - \vec{B}) = \vec{B}
+\end{aligned}
+\]
+Vậy thế vector thỏa mãn $\nabla \cdot \vec{A} = 0, \ \nabla \times \vec{A} = \vec{B}$.
+
+\end{solution}

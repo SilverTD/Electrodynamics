@@ -1,0 +1,279 @@
+\chapter{Điện động lực học}
+\section{Suất điện động}
+\subsection{Định luật Ohm}
+Để tạo dòng điện, ta phải đẩy các điện tích đi. Các điện tích chuyển động nhanh chậm như thế nào 
+sau khi được đẩy đi sẽ phụ thuộc vào tính chất của loại vật liệu đó.
+Đối với hầu hết các loại vật liệu, mật độ dòng $\vec{J}$ tỉ lệ thuận với \textit{lực trên một đơn vị điện tích} $\vec{f}$:
+\begin{equation}
+        \vec{J} = \sigma \vec{f}
+\end{equation}
+Lực đẩy các điện tích có thể là bất cứ lực gì, ví dụ như: Lực hóa học, trọng lực, \dots. 
+Trong trường hợp của chúng ta thì thường sẽ là lực điện từ:
+\begin{equation}
+        \vec{J} = \sigma (\vec{E} + \vec{v} \times \vec{B})
+\end{equation}
+Thông thường vận tốc của các điện tích là rất nhỏ, thành ra thành phần thứ 2 là rất bé và có thể được bỏ qua:
+\begin{equation}
+        \vec{J} = \sigma \vec{E}
+\end{equation}
+Đẳng thức này được gọi là định luật Ohm dạng vi phân, và có thể được suy ra dựa vào mô hình Drude.
+\subsection{Suất điện động}
+Hai loại lực có tác dụng đưa các điện tích đi vòng quanh mạch điện là: Lực lạ của nguồn $q\vec{f}_s$ và lực tĩnh điện $q\vec{E}$ do sự phân bố điện tích bên trong và trên bề mặt dây dẫn.
+\begin{equation}
+        \vec{f} = \vec{f}_s + \vec{E}
+\end{equation}
+Tác dụng tổng thế của lực lạ này được xác định bởi tích phân trên một vòng dây kín và được gọi là \textbf{Suất điện động}:
+\begin{equation}
+        \mathcal{E} = \oint \vec{f} \cdot d\vec{l} = \oint \vec{f}_s \cdot d\vec{l}
+\end{equation}
+Trong một nguồn điện lý tưởng (cục pin) (Điện trở nội bằng 0) thì tổng lực tác dụng lên điện tích bằng $0$ vì $\sigma \to \infty$:
+\[
+        \vec{J} = \sigma \vec{f} \implies \vec{f} = \vec{f}_s + \vec{E} = \frac{\vec{J}}{\sigma} = 0 \implies \vec{E} = -\vec{f}_s
+\]
+Hiệu điện thế của 2 cực của nguồn điện (a và b) do đó được xác định như sau:
+\begin{equation}
+        V = -\int_a^b \vec{E}\cdot d\vec{l} = \int_a^b \vec{f}_s \cdot d\vec{l} = \oint\vec{f}_s \cdot d\vec{l} = \mathcal{E}
+\end{equation}
+Vậy chức năng của pin là duy trì hiệu điện thế giữa cực và bằng luôn với suất điện động của pin.
+
+\subsection{Suất điện động do chuyển động}
+Giả sử ta có một mạch điện kín và di chuyển trong từ trường, lực lạ lúc này là lực Lorentz. Lúc này trong mạch sẽ xuất hiện một suất điện động cảm ứng và được gọi là \textbf{Suất điện động do chuyển động (Motional Emf)}.
+Suất điện động trong một mạch kín bất kì sẽ được xác định như sau:
+\begin{equation}
+        \mathcal{E} = \oint \vec{f}_{mag} \cdot d\vec{l} = \oint (\vec{v} \times \vec{B}) \cdot d\vec{l} 
+\end{equation}
+Đối với tích phân trên, khi ta tính nó ta cần xem mạch là đứng yên (Xem rằng ta chụp từng thời điểm của mạch). Song cho dù như nào đi nữa, công của lực từ luôn luôn bằng 0. 
+Để giải thích cho điều này, ta xét một ví dụ đơn giản là một mạch kín hình chữ nhật đang được kéo ra khỏi vùng có từ trường:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\linewidth]{images/7.3.1.png}
+    \caption{Mạch điện được kéo ra khỏi vùng có từ trường}
+\end{figure}
+Vận tốc của các điện tích sẽ có 2 thành phần vận tốc: $\vec{w} = \vec{v} + \vec{u}$, trong đó $\vec{u}$ là vận tốc do lực lạ tác dụng lên và đẩy các điện tích di chuyển dọc theo mạch,
+$\vec{v}$ là vận tốc theo phương ngang do mạch điện bị kéo (Các điện tích cũng bị kéo theo do lực liên kết). Tổng công của lực từ lúc này là:
+\[
+\begin{aligned}
+\vec{f} \cdot \vec{w}dt &= (\vec{w} \times \vec{B}) \cdot \vec{w}dt \\ 
+                        &= ((\vec{v} + \vec{u}) \times \vec{B}) \cdot (\vec{v} + \vec{u})dt \\
+                        &= (\vec{v} \times \vec{B}) \cdot \vec{u}dt + (\vec{u} \times \vec{B}) \cdot \vec{v}dt = 0
+\end{aligned}
+\]
+Ta thấy rằng có 2 thành phần trong công của lực từ, thành phần thứ nhất chính là suất điện động còn thành phần thứ 2 là công lực cản. Tổng của 2 cái này bằng 0 \footnote{Xem phân tích chi tiết hơn ở bài báo này \href{https://dannycaballero.info/phy482msu_s2020/papers/1974_Mosca_Bfield_work.pdf}{Eugene P. Mosca, Am. J. Phys. 42, 295-297 (1974)}}.
+
+Vấn đề là công lực từ bằng 0 thì cái gì đã cung cấp công làm cho điện trở nóng lên? Đó chính là công do người kéo mạch điện ra khỏi vùng từ trường.
+\[
+        W = \int \vec{f}_{pull} \cdot \vec{v}dt = \int -(\vec{u} \times \vec{B}) \cdot \vec{v} dt = \mathcal{E}
+\]
+Ta có công thức để tính suất điện động cảm ứng đối với một mạch điện có hình dạng bất kỳ là:
+\begin{equation}
+        \mathcal{E} = -\frac{d\Phi}{dt}
+\end{equation}
+Ta sẽ chứng minh công thức này.
+\begin{proof}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{images/7.3.2.png}
+    \caption{Một mạch điện có hình dạng bất kỳ di chuyển từ thời điểm $t \to t + dt$}
+\end{figure}
+Ta xét một mạch kín được tạo bởi 2 mặt của mạch tại thời điểm $t$ và $t + dt$ cộng thêm phần diện tích bao quanh giữa 2 mặt (Ribbon) này như hình vẽ.
+
+Theo định luật Gauss cho từ trường (Vector pháp tuyến của mỗi mặt đều hướng ra ngoài), ta có:
+\[
+\begin{aligned}
+        & \oint \vec{B} \cdot d\vec{a} = -\Phi(t + dt) + \Phi(t) + \int\limits_{Ribbon}\vec{B} \cdot d\vec{a} = 0 \\
+        & \implies d\Phi = \Phi(t + dt) - \Phi(t) = \int\limits_{Ribbon} \vec{B} \cdot d\vec{a}
+\end{aligned}
+\]
+Ta tập trung vào điểm $P$ trên hình vẽ của mạch điện tại thời điểm $t$ bất kỳ, xét một dịch chuyển vi phân $d\vec{l}$ trên mạch.
+Do mạch cũng thay đổi vị trí theo thời gian, nên phần diện tích mà điểm $P$ này quét được là:
+\[
+        d\vec{a} = (\vec{v} \times d\vec{l})dt
+\]
+Và do đó ta có biến thiên từ thông theo thời gian là:
+\[
+        \frac{d\Phi}{dt} = \oint \vec{B} \cdot (\vec{v} \times d\vec{l}) = -\oint (\vec{v} \times \vec{B}) \cdot d\vec{l}
+\]
+Vậy ta có điều phải chứng minh:
+\[
+        \mathcal{E} = -\frac{d\Phi}{dt}
+\]
+\end{proof}
+
+\section{Cảm ứng điện từ}
+\subsection{Định luật Faraday}
+Theo Faraday, từ trường biến thiên sẽ dẫn đến xuất hiện một điện trường xoáy, chính điện trường xoáy này là nguồn phát động làm cho các điện tích chuyển động tạo thành dòng điện.
+\begin{equation}
+        \vec{E} = -\frac{\partial \vec{A}}{\partial t}
+\end{equation}
+Và do đó suất điện động là:
+\begin{equation}
+        \mathcal{E} = \oint \vec{E} \cdot d\vec{l} = \oint -\frac{\partial \vec{A}}{\partial t} \cdot d\vec{l}
+\end{equation}
+Mặt khác ta có thể tính từ thông thông qua thế vector $\vec{A}$ như sau:
+\[
+\begin{aligned}
+& \Phi = \int \vec{B} \cdot d\vec{a} = \oint \vec{A} \cdot d\vec{l} \\
+& \implies \frac{d\Phi}{dt} = \frac{d}{dt}\oint \vec{A} \cdot d\vec{l} = \oint \frac{\partial \vec{A}}{\partial t} \cdot d\vec{l} \\
+& \implies \mathcal{E} = \oint -\frac{\partial \vec{A}}{\partial t} \cdot d\vec{l} = -\frac{d\Phi}{dt}
+\end{aligned}
+\]
+Vậy công thức tính suất điện động thông qua từ thông vẫn dùng được đối với trường hợp chỉ có biến thiên từ trường mà không có chuyển động của mạch.
+
+Lấy rot hai vế phương trình của điện trường xoáy:
+\[
+        \nabla \times \vec{E} = -\frac{\partial}{\partial t}(\nabla \times \vec{A}) = -\frac{\partial \vec{B}}{\partial t}
+\]
+Vậy ta có được phương trình vi phân biểu diễn mối liên hệ giữa điện trường và từ trường như sau:
+\begin{equation}
+        \nabla \times \vec{E} = -\frac{\partial \vec{B}}{\partial t}
+\end{equation}
+
+\subsection{Điện trường cảm ứng}
+Như vậy định luật Faraday đã tổng quát hóa phương trình trong trường điện tĩnh $\nabla \times \vec{E} = \vec{0}$ thành một phương trình biến thiên theo thời gian.
+Divergence của $\vec{E}$ vẫn là phương trình Gauss $\nabla \cdot \vec{E} = \rho/\epsilon_0$. Nếu điện trường $\vec{E}$ thuần túy là do sự biến thiên từ trường gây ra ($\rho = 0$) thì:
+\[
+        \nabla \cdot \vec{E} = 0, \ \nabla \times \vec{E} = -\frac{\partial \vec{B}}{\partial t}
+\]
+Những phương trình này tương tự với bên từ:
+\[
+        \nabla \cdot \vec{B} = 0, \ \nabla \times \vec{B} = \mu_0 \vec{J}
+\]
+Từ đây ta có thể tính được điện trường xoáy này với công thức tựa công thức của Bio-Savart, thay vì là $\vec{J}$ thì bây giờ là $-\partial \vec{B}/\partial t$:
+\begin{equation}
+        \vec{E} = -\frac{1}{4\pi} \int \frac{(\partial \vec{B}/\partial t) \times (\vec{r} - \vec{r}')}{\lvert \vec{r} - \vec{r}' \rvert^3}dV = -\frac{1}{4\pi} \frac{\partial}{\partial t} \int \frac{\vec{B} \times (\vec{r} - \vec{r}')}{\lvert \vec{r} - \vec{r}' \rvert^3}dV
+\end{equation}
+Ta cần phải lưu ý khi áp dụng định luật Faraday, vốn là định luật mà các trường biến thiên theo thời gian. Trong khi ta lại muốn sử dụng các công cụ trong trường dừng (Định luật Bio-savart, Ampere, \dots)
+để tính chính xác từ trường. Về mặt kỹ thuật, bất kỳ kết quả nào thu được theo cách này cũng chỉ mang tính xấp xỉ.
+Tuy nhiên, trong thực tế, sai số thường không đáng kể, trừ khi từ trường biến thiên cực kỳ nhanh hoặc ta đang xét các điểm nằm rất xa nguồn tạo từ trường.
+Chế độ này -- nơi các quy tắc trường từ dừng được dùng để tính toán từ trường trong biểu thức của định luật Faraday -- được gọi là \textbf{chế độ chuẩn dừng (hoặc chế độ chuẩn tĩnh) (quasistatic)}.
+Nhìn chung, chỉ khi xét đến các sóng điện từ và bức xạ, chúng ta mới thực sự cần lo ngại về việc các quy tắc từ dừng không còn đúng nữa.
+
+Khi dòng điện trong dây dẫn biến thiên với thời gian đặc trưng $\tau$, cảm ứng từ $\vec{B}$ chỉ có thể được tính gần đúng trong xấp xỉ chuẩn dừng (bằng định luật Bio-Savart hay định luật Ampere) đối với các khoảng cách $s \ll c\tau$.
+\subsection{Năng lượng từ trường}
+Chúng ta sẽ tốn một lượng năng lượng để làm cho dòng điện chạy trong mạch, đó là công mà ta phải thực hiện để chống lại suất điện động cản.
+Lượng năng lượng này là không đổi và có thể lấy lại được, ta lấy lại được khi dòng điện trong mạch được tắt. Như thế ta thấy rằng tồn tại một lượng năng lượng mà mạch điện lưu trữ.
+
+Công mà ta phải thực hiện để đưa điện tích đi vòng quanh mạch điện và chống lại suất điện động cản là $-\mathcal{E}$ (dấu trừ ám chỉ rằng lực ta tác dụng là ngược chiều với lực của suất điện động, đây là công của lực ta tác dụng)
+Lượng điện tích chạy trong dây dẫn trên một đơn vị thời gian là $I$, vậy trong một đơn vị thời gian công suất của lực ta tác động là:
+\[
+        \frac{dW}{dt} = -\mathcal{E}I = LI \frac{dI}{dt}
+\]
+Giả sử ta có dòng điện ban đầu bằng 0, dòng điện cuối cùng là $I$ (khi mạch ổn định) thì năng lượng được dữ trự trong mạch là:
+\begin{equation}
+        W = \frac{1}{2}LI^2
+\end{equation}
+Bây giờ ta sẽ tổng quát hóa phương trình này cho các phân bố dòng điện mặt, dòng điện khối.
+Ta nhớ rằng từ thông qua một mặt bất kỳ là:
+\[
+        \Phi = \int \vec{B} \cdot d\vec{a} = \oint \vec{A} \cdot d\vec{l} = LI
+\]
+và do đó:
+\[
+        W = \frac{1}{2}I \oint \vec{A} \cdot d\vec{l} = \frac{1}{2} \oint (\vec{A} \cdot \vec{I}) dl
+\]
+Ở dạng này, nếu phân bố là phân bố dòng điện khối thì ta sẽ có được:
+\begin{equation}
+        W = \frac{1}{2}\int_{\mathcal{V}} (\vec{A} \cdot \vec{J}) dV
+\end{equation}
+Theo định luật Ampere: $\nabla \times \vec{B} = \mu_0 \vec{J}$, thay vào phương trình trên:
+\[
+        W = \frac{1}{2\mu_0}\int (\vec{A} \cdot (\nabla \times \vec{B}))dV
+\]
+Nhớ rằng ta có công thức:
+\[
+        \nabla \cdot (\vec{A} \times \vec{B}) = \vec{B} (\nabla \times \vec{A}) - \vec{A} (\nabla \times \vec{B})
+        \implies \vec{A} (\nabla \times \vec{B}) = \vec{B} \cdot \vec{B} - \nabla \cdot (\vec{A} \times \vec{B})
+\]
+Thay vào và ta có được:
+\[
+\begin{aligned}
+        W & = \frac{1}{2\mu_0} \left(\int B^2dV - \int \nabla \cdot (\vec{A} \times \vec{B})dV\right) \\
+          & = \frac{1}{2\mu_0} \left(\int_{\mathcal{V}} B^2dV - \oint_{\mathcal{S}} (\vec{A} \times \vec{B}) \cdot d\vec{a}\right)
+\end{aligned}
+\]
+Ta chọn mặt $\mathcal{S}$ đủ lớn để $\vec{A}, \ \vec{B}$ tiến đến 0 tại mặt này, vậy cuối cùng ta có được công thức năng lượng từ trường:
+\begin{equation}
+        W = \int\limits_{\text{all space}} \frac{B^2}{2\mu_0}dV
+\end{equation}
+Có thể thấy lạ rằng, mặc dù lực từ không sinh công nhưng nó vẫn lưu trữ năng lượng từ trường.
+Vấn đề là khi ta muốn thiết lập một từ trường, trong khi ban đầu không có từ trường thì đây là một quá trình biến thiên từ trường theo thời gian,
+sự biến thiên từ trường này sẽ dẫn đến xuất hiện một điện trường xoáy.
+Rõ ràng rằng điện trường xoáy này vẫn sinh công như bình thường.
+
+\section{Hệ phương trình Maxwell}
+Sau khi thêm vào một vài thành phần bổ chính vào các phương trình, cuối cùng ta có được hệ phương trình Maxwell:
+\begin{align}
+\text{(i)} &\quad \nabla \cdot \mathbf{E} = \frac{1}{\epsilon_0}\rho 
+&& \text{(Gauss's law)}, \\[1em]
+\text{(ii)} &\quad \nabla \cdot \mathbf{B} = 0 
+&& \text{(no name)}, \\[1em]
+\text{(iii)} &\quad \nabla \times \mathbf{E} = -\frac{\partial \mathbf{B}}{\partial t} 
+&& \text{(Faraday's law)}, \\[1em]
+\text{(iv)} &\quad \nabla \times \mathbf{B} = \mu_0\mathbf{J} + \mu_0\epsilon_0\frac{\partial \mathbf{E}}{\partial t} 
+&& \text{(Ampère's law with Maxwell's correction)}.
+\end{align}
+
+\section{Bài tập}
+\begin{solution}[Bài tập 7.36 (Griffiths)]
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{images/7.36.png}
+    \caption{Mô hình tụ điện phẳng}
+\end{figure}
+\textbf{a)}
+Theo định luật bảo toàn điện tích, ta có:
+\[
+        \oint \vec{J} \cdot d\vec{a} = -\frac{dQ}{dt}
+\]
+Trong đó ta chọn mặt Gauss là một mặt kín bất kỳ bao quanh 1 đĩa của tụ, định hướng của mặt là hướng ra ngoài. Khai triển ta được:
+\[
+        -I = -\frac{d(\sigma \pi a^2)}{dt} \implies \sigma(t) = \frac{I}{\pi a^2}t, \ \ (\text{Vì } \sigma(0) = 0)
+\]
+Nói chung trong toàn bài toán này ta luôn xem hệ là chuẩn dừng, tức điện tích phân bố đều rất nhanh trên vật dẫn và điện trường có thể xấp xỉ như điện trường trong trường hợp tĩnh điện.
+Ta có điện trường của tụ điện này theo thời gian $t$ là:
+\[
+        E(t) = \frac{\sigma(t)}{\epsilon_0} = \frac{I}{\pi a^2 \epsilon_0}t
+\]
+\textbf{b)}
+Theo đề bài, ta chọn đường kín Ampere và mặt phẳng chứa cùng đường biên với nó.
+
+Ta có mật độ dòng điện dịch lúc này là:
+\[
+        J_d = \mu_0 \epsilon_0 \frac{\partial E}{\partial t} = \frac{\mu_0 I}{\pi a^2}
+\]
+Từ đây suy ra được dòng điện dịch:
+\[
+        I_d = J_d \pi r^2 = \frac{\mu_0 I r^2}{a^2}
+\]
+Ta có tích phân trên đường tròn Ampere kín là:
+\[
+        B 2\pi r = I_d = \frac{\mu_0 I r^2}{a^2} \implies B(r) = \frac{\mu_0 I}{2\pi a^2}r
+\]
+\textbf{c)}
+Đối với mặt tích phân $\mathcal{S}$ như đề bài yêu cầu này, sẽ có 2 thành phần dòng điện đi vào và đi ra khỏi mặt $\mathcal{S}$.
+
+Một là dòng toàn phần $I$ đi vào, cái còn lại là dòng điện mặt trên đĩa tụ.
+
+Tương tự ta cũng có định luật bảo toàn điện tích, chọn mặt Gauss là một hình trụ bán kính $r$ cắt đĩa của tụ.
+
+Dòng điện toàn phần đi vào là $I$, tổng dòng điện đi ra là $I(r)$, $I(r) < I$ tức là có sự tích trữ điện tích bên trong đĩa.
+Thật vậy, các điện tích này nhanh chóng đạt được trạng thái cân bằng và phân bố đều trên toàn bộ mặt đĩa với mật độ điện tích mặt là $\sigma$ giống với ở ý a).
+
+Vậy ta có mật độ điện tích mặt theo định luật bảo toàn điện tích:
+\[
+\begin{aligned}
+        & Q = \sigma \pi r^2 = (I - I(r))t \implies \sigma(t) = \frac{I - I(t)}{\pi r^2}t = \frac{I}{\pi a^2}t \\
+        & \implies I(r) = I\left(1 - \frac{r^2}{a^2}\right)
+\end{aligned}
+\]
+
+Tương tự, ta có tích phân cảm ứng từ trên đường tròn Ampere kín,
+lưu ý chiều dương của vòng Ampere này là ngược lại so với ý b) vì định hướng của mặt tích phân $\mathcal{S}$ là ngược lại:
+\[
+\begin{aligned}
+        & B 2\pi r = \mu_0 (-I + I(r)) = \mu_0\left(-I + I - I\frac{r^2}{a^2}\right) = \frac{I r^2}{a^2} \\
+        & \implies B(r) = -\frac{\mu_0 I}{2 \pi a^2}r
+\end{aligned}
+\]
+Dấu trừ là ngược lại với quy ước tích phân.
+\end{solution}

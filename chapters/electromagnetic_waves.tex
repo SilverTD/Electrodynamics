@@ -1,0 +1,352 @@
+\chapter{Sóng điện từ}
+\section{Sóng điện từ trong chân không}
+\subsection{Sóng phẳng đơn sắc}
+Ta giới hạn sự chú ý vào các sóng hình sin có tần số $\omega$.
+Do các tần số khác nhau trong vùng ánh sáng khả kiến tương ứng với các màu sắc khác nhau, những sóng như vậy được gọi là \textbf{đơn sắc}.
+Hơn nữa, giả sử các sóng lan truyền theo phương $z$ và không phụ thuộc vào $x$ hay $y$; chúng được gọi là \textbf{sóng phẳng}, vì các trường là đồng nhất trên mọi mặt phẳng vuông góc với phương truyền sóng.
+Khi đó, ta quan tâm đến các trường có dạng:
+\begin{equation}
+\tilde{\vec{E}}(z, t) = \tilde{\vec{E}}_0e^{i(kz - \omega t)}, \ \tilde{\vec{B}}(z, t) = \tilde{\vec{B}}_0e^{i(kz - \omega t)},
+\end{equation}
+trong đó $\tilde{\vec{E}}_0$ và $\tilde{\vec{B}}_0$ là các biên độ phức (tất nhiên, các trường \textit{vật lý} là phần thực của $\tilde{\vec{E}}$ và $\tilde{\vec{B}}$), và $\omega = ck$.
+
+Bây giờ, các phương trình sóng cho $\vec{E}$ và $\vec{B}$ được suy ra từ các phương trình Maxwell.
+Tuy nhiên, mặc dù mọi nghiệm của các phương trình Maxwell (trong chân không) đều phải thỏa mãn phương trình sóng, điều ngược lại là \textit{không} đúng: các phương trình Maxwell áp đặt thêm những ràng buộc lên $\tilde{\vec{E}}_0$ và $\tilde{\vec{B}}_0$.
+Cụ thể, vì $\nabla \cdot \vec{E} = 0$ và $\nabla \cdot \vec{B} = 0$, nên suy ra rằng:
+\begin{equation}
+(\tilde{E}_0)_z = (\tilde{B}_0)_z = 0.
+\end{equation}
+Nghĩa là, \textit{sóng điện từ là sóng ngang}: Điện trường và từ trường vuông góc với phương truyền sóng.
+Hơn nữa, định luật Faraday $\nabla \times \vec{E} = -\partial \vec{B}/\partial t$ cho ta một mối liên hệ giữa biên độ của điện trường và từ trường, cụ thể là:
+\begin{equation}
+-k(\tilde{E}_0)_y = \omega(\tilde{B}_0)_x, \ \ k(\tilde{E}_0)_x = \omega(\tilde{B}_0)_y,
+\end{equation}
+hay gọn hơn:
+\begin{equation}
+\tilde{\vec{B}}_0 = \frac{k}{\omega}(\hat{z} \times \tilde{\vec{E}}_0).
+\end{equation}
+Rõ ràng, $\vec{E}$ và $\vec{B}$ \textit{vuông góc với nhau}, và cùng vuông góc với phương truyền sóng (ở đây là $z$), do đó mỗi trường thực sự chỉ có một thành phần khác không; chúng \textit{cùng pha}, và các biên độ (thực) của chúng liên hệ với nhau bởi:
+\begin{equation}
+B_0 = \frac{k}{\omega}E_0 = \frac{1}{c}E_0.
+\end{equation}
+Phương trình Maxwell thứ tư, $\nabla \times \vec{B} = \mu_0\epsilon_0(\partial \vec{E}/\partial t)$, không cho thêm một điều kiện độc lập nào; nó chỉ tái tạo lại phương trình.
+
+Tất nhiên, không có gì đặc biệt về phương $z$ cả -- ta có thể dễ dàng tổng quát hóa cho các sóng phẳng đơn sắc lan truyền theo một phương bất kỳ.
+Ký hiệu sẽ được thuận tiện hơn nhờ việc đưa vào \textbf{vector truyền sóng} (hay \textbf{vector sóng}) $\vec{k}$, hướng theo phương truyền sóng, với độ lớn là số sóng $k$.
+Tích vô hướng $\vec{k} \cdot \vec{r}$ là sự tổng quát hóa phù hợp của $kz$ (Hình 9.11), do đó:
+\begin{equation}
+\boxed{
+\begin{aligned}
+& \tilde{\vec{E}}(\vec{r}, t) = \tilde{E}_0e^{i(\vec{k} \cdot \vec{r} - \omega t)}\hat{n}, \\
+& \tilde{\vec{B}}(\vec{r}, t) = \frac{1}{c}\tilde{E}_0e^{i(\vec{k} \cdot \vec{r} - \omega t)}(\hat{k} \times \hat{n}) = \frac{1}{c}\hat{k} \times \tilde{\vec{E}},
+\end{aligned}
+}
+\end{equation}
+trong đó $\hat{n}$ là \textbf{vector phân cực}.
+Vì $\vec{E}$ là sóng ngang nên:
+\begin{equation}
+\hat{n} \cdot \hat{k} = 0.
+\end{equation}
+(Tính ngang của $\vec{B}$ tự động suy ra từ phương trình (9.50).)
+Các trường điện và từ trường (thực) trong một sóng phẳng đơn sắc với vector truyền sóng $\vec{k}$ và vector phân cực $\hat{n}$ là:
+\begin{align}
+& \vec{E}(\vec{r}, t) = E_0 \cos(\vec{k} \cdot \vec{r} - \omega t + \delta)\hat{n}, \\
+& \vec{B}(\vec{r}, t) = \frac{1}{c}E_0 \cos(\vec{k} \cdot \vec{r} - \omega t + \delta)(\hat{k} \times \hat{n}).
+\end{align}
+\subsection{Năng lượng và động lượng của sóng điện từ}
+còn mang theo động lượng với mật độ động lượng là:
+\begin{equation}
+\vec{g} = \mu_0\epsilon_0\vec{S} = \frac{1}{c^2}\vec{S}.
+\end{equation}
+Đối với sóng phẳng đơn sắc thì ta có động lượng mà sóng điện từ mang:
+\begin{equation}
+\vec{g} = \frac{1}{c}\epsilon_0 E_0^2 cos^2(kz - \omega t + \delta)\hat{z} = \frac{1}{c}u\hat{z}
+\end{equation}
+Do tần số của sóng điện từ thường rất lớn nên những phép đo (các máy móc đo) vĩ mô đều lấy trung bình các thành phần của sóng điện từ,
+do đó ta quan tâm trung bình của các đại lượng hơn:
+\begin{align}
+& \langle u \rangle = \frac{1}{2}\epsilon_0 E_0^2 \\
+& \langle \vec{S} \rangle = \frac{1}{2}c\epsilon_0 E_0^2\hat{z} \\
+& \langle \vec{g} \rangle = \frac{1}{2c}\epsilon_0 E_0^2\hat{z}
+\end{align}
+Công suất trung bình trên một đơn vị diện tích lan truyền bởi sóng điện từ được gọi là \textbf{cường độ}:
+\begin{equation}
+I = \langle S \rangle = \frac{1}{2}c\epsilon_0 E_0^2 
+\end{equation}
+\section{Sóng điện từ trong môi trường}
+\subsection{Sóng điện từ lan truyền trong môi trường tuyến tính}
+Trong môi trường tuyến tính và đồng nhất, không có điện tích và dòng điện trong không gian thì phương trình Maxwell sẽ có dạng:
+\begin{align}
+\text{(i)} &\quad \nabla \cdot \mathbf{E} = 0, \\
+\text{(ii)} &\quad \nabla \cdot \mathbf{B} = 0, \\
+\text{(iii)} &\quad \nabla \times \mathbf{E} = -\frac{\partial \mathbf{B}}{\partial t}, \\
+\text{(iv)} &\quad \nabla \times \mathbf{B} = \mu\epsilon\frac{\partial \mathbf{E}}{\partial t}.
+\end{align}
+Từ đó ta thấy rằng sóng điện từ lúc này lan truyền trong môi trường với vận tốc:
+\begin{equation}
+v = \frac{1}{\sqrt{\mu\epsilon}} = \frac{c}{n}
+\end{equation}
+\subsection{Phản xạ và khúc xạ với sóng tới vuông góc mặt phân cách}
+Ta xét bài toán có hai môi trường tuyến tính đồng nhất được ngăn cách bởi một mặt phẳng $z = 0$.
+Giả sử có một sóng phẳng có tần số góc $\omega$, lan truyền theo chiều dương của trục $z$ và phân cực theo chiều dương trục $x$ như trong ảnh:
+\begin{equation}
+\begin{aligned}
+& \tilde{\vec{E}}_I(z, t) = \tilde{E}_{0I}e^{i(k_1z - \omega t)}\hat{x}, \\
+& \tilde{\vec{B}}_I(z, t) = \frac{1}{v_1}\tilde{E}_{0I}e^{i(k_1z - \omega t)}\hat{y}.
+\end{aligned}
+\end{equation}
+Nó dẫn đến một sóng phản xạ:
+\begin{equation}
+\begin{aligned}
+& \tilde{\vec{E}}_R(z, t) = \tilde{E}_{0R}e^{i(-k_1z - \omega t)}\hat{x}, \\
+& \tilde{\vec{B}}_R(z, t) = -\frac{1}{v_1}\tilde{E}_{0R}e^{i(-k_1z - \omega t)}\hat{y},
+\end{aligned}
+\end{equation}
+và một sóng khúc xạ:
+\begin{equation}
+\begin{aligned}
+& \tilde{\vec{E}}_T(z, t) = \tilde{E}_{0T}e^{i(k_2z - \omega t)}\hat{x}, \\
+& \tilde{\vec{B}}_T(z, t) = \frac{1}{v_2}\tilde{E}_{0T}e^{i(k_2z - \omega t)}\hat{y},
+\end{aligned}
+\end{equation}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{images/9.13.png}
+\end{figure}
+Mặt khác ta có các điều kiện biên tại $z = 0$ như sau:
+\begin{align}
+\text{(i)} &\quad \epsilon_1 E_{1n} = \epsilon_2 E_{2n}, \\
+\text{(ii)} &\quad E_{1tt} = E_{2tt}, \\
+\text{(iii)} &\quad B_{1n} = B_{2n}, \\
+\text{(iv)} &\quad \frac{1}{\mu_1}B_{1tt} = \frac{1}{\mu_2}B_{2tt}.
+\end{align}
+
+Điều kiện (i), vì sóng điện từ không có thành phần điện trường theo phương $z$ nên điều kiện này hiển nhiên đúng.
+
+Điều kiện (ii):
+\begin{equation}
+E_{1x} = E_{2x} \Leftrightarrow \tilde{E}_{0I} + \tilde{E}_{0R} = \tilde{E}_{0T}.
+\end{equation}
+Điều kiện (iii), vì sóng điện từ không có thành phần cảm ứng từ theo phương $z$ nên điều kiện này hiển nhiên đúng.
+
+Điều kiện (iv):
+\begin{equation}
+\frac{1}{\mu_1v_1}\left(\tilde{E}_{0I} - \tilde{E}_{0R}\right) = \frac{1}{\mu_2v_2} \tilde{E}_{0T} \Leftrightarrow \tilde{E}_{0I} - \tilde{E}_{0R} = \frac{\mu_1v_1}{\mu_2v_2}\tilde{E}_{0T} = \beta\tilde{E}_{0T}.
+\end{equation}
+Vậy ta có hệ 2 phương trình 2 ẩn, giải và ta thu được:
+\begin{align}
+& \tilde{E}_{0R} = \frac{1 - \beta}{1 + \beta}\tilde{E}_{0I} \\
+& \tilde{E}_{0T} = \frac{2}{1 + \beta}\tilde{E}_{0I}
+\end{align}
+\subsection{Phản xạ và khúc xạ tại mặt phân cách}
+Bây giờ ta sẽ xét trường hợp tổng quát hơn là sóng tới hợp với pháp tuyến của mặt phân cách một góc $\theta_I$.
+Vậy lúc này ta có sóng phẳng đơn sắc tới từ trái đến mặt phẳng là (ta chọn một hệ trục tọa độ Oxy tùy ý):
+\begin{equation}
+\tilde{\vec{E}}_I(\vec{r}, t) = \tilde{\vec{E}}_{0I}e^{i(\vec{k}_I \cdot \vec{r} - \omega t)}, \ \tilde{\vec{B}}_I(\vec{r}, t) = \frac{1}{v_1}(\hat{k}_I \times \tilde{\vec{E}}_I),
+\end{equation}
+trong đó sóng phản xạ là:
+\begin{equation}
+\tilde{\vec{E}}_R(\vec{r}, t) = \tilde{\vec{E}}_{0R}e^{i(\vec{k}_R \cdot \vec{r} - \omega t)}, \ \tilde{\vec{B}}_R(\vec{r}, t) = \frac{1}{v_1}(\hat{k}_R \times \tilde{\vec{E}}_R),
+\end{equation}
+và sóng khúc xạ là:
+\begin{equation}
+\tilde{\vec{E}}_T(\vec{r}, t) = \tilde{\vec{E}}_{0T}e^{i(\vec{k}_T \cdot \vec{r} - \omega t)}, \ \tilde{\vec{B}}_T(\vec{r}, t) = \frac{1}{v_2}(\hat{k}_T \times \tilde{\vec{E}}_T).
+\end{equation}
+Cả 3 sóng ta đều xem là có cùng một tần số góc $\omega$.
+Các số sóng sẽ có mối liên hệ như sau:
+\begin{equation}
+k_I v_1 = k_R v_1 = k_T v_2 = \omega
+\end{equation}
+Bây giờ các điều kiện biên đối cường độ điện trường và cảm ứng từ tại mặt phân cách sẽ có dạng như sau:
+\begin{equation}
+()e^{i(\vec{k}_I \cdot \vec{r} - \omega t)} + ()e^{i(\vec{k}_R \cdot \vec{r} - \omega t)} = ()e^{i(\vec{k}_T \cdot \vec{r} - \omega t)}, \ \text{tại} \ z = 0
+\end{equation}
+Vì điều kiện biên là luôn luôn được thỏa mãn tại mọi điểm trên mặt phân cách và tại mọi thời điểm.
+Vậy ta suy ra được mối liên hệ:
+\begin{equation}
+\vec{k}_I \cdot \vec{r} = \vec{k}_R \cdot \vec{r} = \vec{k}_T \cdot \vec{r}, \ \text{tại} \ z = 0
+\end{equation}
+Khai triển chi tiết ra và ta được:
+\begin{equation}
+x(k_I)_x + y(k_I)_y = x(k_R)_x + y(k_R)_y = x(k_T)_x + y(k_T)_y,
+\end{equation}
+đẳng thức trên là đúng với mọi $x, y$ thuộc mặt phẳng, mà $x$ và $y$ là hai biến độc lập do đó để các vế bằng nhau thì hệ số của $x$ đôi một bằng nhau và hệ số của $y$ đôi một bằng nhau.
+Ta xét tại $x = 0$ thì có được:
+\begin{equation}
+(k_I)_y = (k_R)_y = (k_T)_y,
+\end{equation}
+và tại $y = 0$:
+\begin{equation}
+(k_I)_x = (k_R)_x = (k_T)_x.
+\end{equation}
+Ta có thể chọn lại trục tọa độ của mình sao cho $\vec{k}_I$ nằm trong một mặt phẳng xz (bằng cách xoay hệ tọa độ Oxz quanh Oz sao cho mặt phẳng xz trùng với mặt phẳng tạo bởi $\hat{k}$ và $\hat{z}$) và do đó $(k_I)_y = 0$ dẫn đến theo các đẳng thức trên ta cũng có $(k_R)_y = (k_T)_y = 0$.
+
+Vậy các vector $\hat{k}_I, \ \hat{k}_R, \ \hat{k}_T$ thuộc cùng một mặt phẳng như hình sau:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{images/9.14.png}
+\end{figure}
+Bên cạnh việc $(k_I)_y = (k_R)_y = (k_T)_y = 0$, ta còn có:
+\begin{equation}
+\begin{aligned}
+& (k_I)_x = (k_R)_x = (k_T)_x \\
+& \Leftrightarrow k_I \sin \theta_I = k_R \sin \theta_R = k_T \sin \theta_T \\
+& \Leftrightarrow \frac{\omega}{v_1} \sin \theta_I = \frac{\omega}{v_1} \sin \theta_R = \frac{\omega}{v_2} \sin \theta_T \\
+& \Leftrightarrow n_1 \sin \theta_I = n_1 \sin \theta_R = n_2 \sin \theta_T \\
+\end{aligned}
+\end{equation}
+Từ đó ta suy ra được góc phản xạ là bằng với góc tới $\theta_I = \theta_R$ -- \textbf{Định luật phản xạ ánh sáng}.
+Đồng thời ta có $n_1 \sin\theta_I = n_2 \sin \theta_T$ -- \textbf{Định luật khúc xạ ánh sáng}.
+
+Bây giờ ta sẽ đi chi tiết vào các điều kiện biên tại mặt phân cách (vì các e mũ đã được triệt tiêu).
+Ta có các điều kiện biên lúc này là:
+\begin{align}
+& (i) \quad \epsilon_1(\tilde{\vec{E}}_{0I} + \tilde{\vec{E}}_{0R})_z = \epsilon_2(\tilde{\vec{E}}_{0T})_z \\
+& (ii) \quad (\tilde{\vec{B}}_{0I} + \tilde{\vec{B}}_{0R})_z = (\tilde{\vec{B}}_{0T})_z \\
+& (iii) \quad (\tilde{\vec{E}}_{0I} + \tilde{\vec{E}}_{0R})_{x, y} = (\tilde{\vec{E}}_{0T})_{x, y} \\
+& (iv) \quad \frac{1}{\mu_1}(\tilde{\vec{B}}_{0I} + \tilde{\vec{B}}_{0R})_{x, y} = \frac{1}{\mu_2}(\tilde{\vec{B}}_{0T})_{x, y}
+\end{align}
+Giả sử chiều của vector phân cực (vector đơn vị của $\vec{E}$) có chiều như hình sau:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{images/9.15.png}
+\end{figure}
+Ở đây ta xét trường hợp vector phân cực nằm trong mặt phẳng tới, các vector phân cực của sóng phản xạ và sóng khúc xạ cũng phải nằm trong mặt phẳng này.
+
+Vậy phương trình (i) cho ta:
+\begin{equation}
+\epsilon_1(-\tilde{E}_{0I}\sin \theta_I + \tilde{E}_{0R}\sin \theta_R) = -\epsilon_2 \tilde{E}_{0T} \sin \theta_T,
+\end{equation}
+phương trình (ii) hiển nhiên đúng vì không có thành phần theo phương $z$ của cảm ứng từ.
+
+Phương trình (iii) chỉ cho thành phần $x$ của điện trường:
+\begin{equation}
+\tilde{E}_{0I}\cos \theta_I + \tilde{E}_{0R}\cos \theta_R = \tilde{E}_{0T} \cos \theta_T.
+\end{equation}
+Và phương trình (iv) chỉ cho thành phần $y$ của cảm ứng từ:
+\begin{equation}
+\frac{1}{\mu_1}(\tilde{B}_{0I} - \tilde{B}_{0R}) = \frac{1}{\mu_2} \tilde{B}_{0T} \Leftrightarrow \frac{1}{\mu_1 v_1}(\tilde{E}_{0I} - \tilde{E}_{0R}) = \frac{1}{\mu_2 v_2} \tilde{E}_{0T}
+\end{equation}
+Áp dụng định luật phản xạ và khúc xạ, giải hệ phương trình trên và thu được kết quả sau:
+\begin{equation}
+\tilde{E}_{0R} = \left(\frac{\alpha - \beta}{\alpha + \beta}\right)\tilde{E}_{0I}, \ \tilde{E}_{0T} = \left(\frac{2}{\alpha + \beta}\right)\tilde{E}_{0I},
+\end{equation}
+trong đó ta có các hệ số:
+\begin{equation}
+\alpha = \frac{\cos \theta_T}{\cos \theta_I}, \ \beta = \frac{\mu_1 v_1}{\mu_2 v_2}
+\end{equation}
+Những phương trình trên được gọi là \textbf{phương trình Fresnel} trong trường hợp vector phân cực nằm trong mặt phẳng tới.
+\section{Hấp thụ và tán sắc}
+Ở phần trước ta đã giả sử mật độ điện tích tự do $\rho_f$ và dòng điện tự do $\vec{J}_f$ đều bằng không,
+những điều kiện này chỉ có nghĩa khi ta xét sóng truyền qua chân không hoặc môi trường cách điện như thủy tinh hoặc nước.
+Nhưng trong trường hợp các vật dẫn thì mọi chuyện lại khác đi, không có cơ sở để điện tích khối và mật độ dòng điện tự do bằng không.
+Theo định luật Ohm dạng vi phân, ta có:
+\begin{equation}
+\vec{J}_f = \sigma \vec{E},
+\end{equation}
+như vậy hệ phương trình Maxwell sẽ có dạng:
+\begin{align}
+\text{(i)} &\quad \nabla \cdot \mathbf{E} = \frac{1}{\epsilon}\rho_f, \\
+\text{(ii)} &\quad \nabla \cdot \mathbf{B} = 0, \\
+\text{(iii)} &\quad \nabla \times \mathbf{E} = -\frac{\partial \mathbf{B}}{\partial t}, \\
+\text{(iv)} &\quad \nabla \times \mathbf{B} = \mu\sigma \vec{E} + \mu\epsilon\frac{\partial \mathbf{E}}{\partial t}.
+\end{align}
+Ta có phương trình liên tục cho điện tích tự do
+\begin{equation}
+\nabla \cdot \vec{J}_f = -\frac{\partial \rho_f}{\partial t},
+\end{equation}
+lại có:
+\begin{equation}
+\frac{\partial \rho_f}{\partial t} = -\sigma(\nabla \cdot \vec{E}) = -\frac{\sigma}{\epsilon}\rho_f,
+\end{equation}
+đối với môi trường đồng chất tuyến tính, ta giải phương trình vi phân trên và thu được:
+\begin{equation}
+\rho_f(t) = \rho_f(0)e^{-(\sigma/\epsilon)t}
+\end{equation}
+Như vậy, bất kỳ điện tích tự do ban đầu nào $\rho_f(0)$ cũng sẽ tiêu tán trong một khoảng thời gian đặc trưng $\tau = \sigma/\epsilon$.
+Thông thường khoảng thời gian đặc trưng $\tau$ rất ngắn nên ta xem rằng các điện tích tự do tiêu tán một cách nhanh chóng, do đó $\rho_f = 0$.
+Lưu ý rằng $\rho_f = 0$ không đồng nghĩa với việc $\vec{J}_f$ cũng bằng $0$.
+\begin{align}
+\text{(i)} &\quad \nabla \cdot \mathbf{E} = 0, \\
+\text{(ii)} &\quad \nabla \cdot \mathbf{B} = 0, \\
+\text{(iii)} &\quad \nabla \times \mathbf{E} = -\frac{\partial \mathbf{B}}{\partial t}, \\
+\text{(iv)} &\quad \nabla \times \mathbf{B} = \mu\epsilon\frac{\partial \mathbf{E}}{\partial t} + \mu\sigma \vec{E}.
+\end{align}
+Tương tự, ta lấy rot 2 vế phương trình (iii), (iv) và thu được các phương trình sóng:
+\begin{equation}
+\nabla^2 \vec{E} = \mu\epsilon\frac{\partial^2 \vec{E}}{\partial t^2} + \mu\sigma \frac{\partial \vec{E}}{\partial t}, \ \nabla^2 \vec{B} = \mu\epsilon\frac{\partial^2 \vec{B}}{\partial t^2} + \mu\sigma \frac{\partial \vec{B}}{\partial t}
+\end{equation}
+Các phương trình vi phân này sẽ nhận nghiệm dạng:
+\begin{equation}
+\tilde{\vec{E}}(z, t) = \tilde{\vec{E}}_0e^{i(\tilde{k}z - \omega t)}, \ \tilde{\vec{B}}(z, t) = \tilde{\vec{B}}_0e^{i(\tilde{k}z - \omega t)},
+\end{equation}
+nhưng lúc này số sóng $\tilde{k}$ là số phức:
+\begin{equation}
+\tilde{k}^2 = \mu\epsilon \omega^2 + i\mu \sigma \omega \implies \tilde{k} = k + i\kappa,
+\end{equation}
+trong đó:
+\begin{equation}
+k = \omega \sqrt{\frac{\epsilon \mu}{2}}\left(\sqrt{1 + \left(\frac{\sigma}{\epsilon \omega}\right)^2 + 1}\right)^{1/2},
+\ \ \kappa = \omega \sqrt{\frac{\epsilon \mu}{2}}\left(\sqrt{1 + \left(\frac{\sigma}{\epsilon \omega}\right)^2 - 1}\right)^{1/2}.
+\end{equation}
+Sự xuất hiện phần ảo của $\tilde{k}$ là lí do làm cho sóng bị suy giảm (biên độ giảm dần theo $z$):
+\begin{equation}
+\tilde{\vec{E}}(z, t) = \tilde{\vec{E}}_0e^{-\kappa z}e^{i(kz - \omega t)}, \ \tilde{\vec{B}}(z, t) = \tilde{\vec{B}}_0e^{-\kappa z}e^{i(kz - \omega t)}.
+\end{equation}
+Khoảng cách tối thiểu để biên độ giảm xuống bởi một hệ số $1/e$ được gọi là \textbf{skin depth}:
+\begin{equation}
+d = \frac{1}{\kappa},
+\end{equation}
+nó cho biết khoảng cách mà sóng điện từ có thể đâm xuyên vào vật dẫn.
+Trong khi đó, phần thực của $\tilde{k}$ cho biết bước sóng, vận tốc lan truyền và chiết suất:
+\begin{equation}
+\lambda = \frac{2\pi}{k}, \ v = \frac{\omega}{k}, \ n = \frac{ck}{\omega}
+\end{equation}
+Dạng nghiệm $\tilde{\vec{E}}, \tilde{\vec{B}}$ là thỏa mãn phương trình sóng với mọi $\tilde{\vec{E}}_0, \tilde{\vec{B}}_0$,
+tuy nhiên hệ phương trình Maxwell đặt thêm các ràng buộc lên $\tilde{\vec{E}}_0, \tilde{\vec{B}}_0$.
+Như ở phần trước, các phương trình (i) và (ii) cho thấy rằng không tồn tại thành phần $z$ của $\tilde{\vec{E}}_0, \tilde{\vec{B}}_0$,
+nói cách khác đây là sóng ngang. Ta đặt lại trục tọa độ sao cho vector phân cực của sóng điện từ có chiều theo trục $x$:
+\begin{equation}
+\tilde{\vec{E}}(z, t) = \tilde{E}_0e^{-\kappa z}e^{i(kz - \omega t)}\hat{x},
+\end{equation}
+và phương trình (iii) cho ta:
+\begin{equation}
+\tilde{\vec{B}}(z, t) = \frac{\tilde{k}}{\omega}\tilde{E}_0e^{-\kappa z}e^{i(kz - \omega t)}\hat{y}.
+\end{equation}
+Một lần nữa vector điện trường và cảm ứng từ là luôn trực giao nhau.
+
+Ta có thể biểu diễn vector sóng phức $\tilde{k}$ dưới dạng mũ:
+\begin{equation}
+\tilde{k} = Ke^{i\phi},
+\end{equation}
+trong đó
+\begin{equation}
+K = \lvert \tilde{k} \rvert = \sqrt{k^2 + \kappa^2} = \omega \sqrt{\epsilon \mu\sqrt{1 + \left(\frac{\sigma}{\epsilon \omega}\right)^2}}
+\end{equation}
+và
+\begin{equation}
+\phi = \tan^{-1}(\kappa/k).
+\end{equation}
+Dựa theo các nghiệm $\tilde{\vec{E}}, \tilde{\vec{B}}$ ở trên,
+ta có các biên độ phức $\tilde{E}_0 = E_0e^{i\delta_E}, \tilde{B}_0 = B_0e^{i\delta_B}$ được liên hệ với nhau như sau:
+\begin{equation}
+B_0e^{i\delta_B} = \frac{Ke^{i\phi}}{\omega}E_0e^{i\delta_E}.
+\end{equation}
+Do đó điện trường và từ trường của sóng điện từ không còn cùng pha nữa, nó có ràng buộc như sau:
+\begin{equation}
+\delta_B - \delta_E = \phi
+\end{equation}
+Trong khi đó, phần thực của biên độ phức $\vec{E}, \vec{B}$ được liên hệ như sau:
+\begin{equation}
+\frac{B_0}{E_0} = \frac{K}{\omega}\sqrt{\epsilon\mu\sqrt{1 + \left(\frac{\sigma}{\epsilon\omega}\right)^2}}
+\end{equation}
+Điện trường và cảm ứng từ cuối cùng được biểu diễn là:
+\begin{equation}
+\begin{aligned}
+& \vec{E}(z, t) = E_0e^{-\kappa z}\cos(kz - \omega t + \delta_E)\hat{x}, \\
+& \vec{B}(z, t) = B_0e^{-\kappa z}\cos(kz - \omega t + \delta_E + \phi)\hat{y}.
+\end{aligned}
+\end{equation}
+\subsection{Phản xạ tại bề mặt kim loại}
+\subsection{Sự phụ thuộc của hằng số điện môi vào tần số}
+\section{Ống dẫn sóng}
