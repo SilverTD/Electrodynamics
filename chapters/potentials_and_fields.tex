@@ -131,11 +131,11 @@ Trong khi phương trình \eqref{eq:PNF_1_6} sẽ là
 \begin{equation}
 \begin{aligned}
 & \square^2V = -\frac{\rho}{\epsilon_0} \\
-& \square^2\vec{A} = -\mu_0\vec{J} \label{eq:PNF_11_17}
+& \square^2\vec{A} = -\mu_0\vec{J} \label{eq:PNF_1_17}
 \end{aligned}
 \end{equation}
 Cách xem $V$ và $\vec{A}$ cùng "đẳng cấp" như này là cực kì có ích trong thuyết tương đối hẹp,
-nơi mà toán tử d'Alembert là tổng quát hóa của toán tử Laplace, và các phương trình \eqref{eq:PNF_11_17} có thể xem là phiên bản 4 chiều của phương trình Poisson.
+nơi mà toán tử d'Alembert là tổng quát hóa của toán tử Laplace, và các phương trình \eqref{eq:PNF_1_17} có thể xem là phiên bản 4 chiều của phương trình Poisson.
 Tương tự, phương trình sóng thuần nhất $\square^2f = 0$ có thể xem là phiên bản 4 chiều của phương trình Laplace.
 Trong Lorenz gauge, $V$ và $\vec{A}$ thỏa mãn \textbf{phương trình sóng không thuần nhất}.
 Từ đây về sau, ta chỉ sử dụng Lorenz gauge, và toàn bộ điện động lực học quy về bài toán \textit{giải phương trình sóng không thuần nhất với một nguồn phát nào đó}.
@@ -192,3 +192,38 @@ trong khi phần $U$ được thay thế bằng đại lượng phụ thuộc v�
 \begin{equation}
 U_{vel} = q(V - \vec{v} \cdot \vec{A}).
 \end{equation}
+\section{Phân bố liên tục}
+\subsection{Các thế trễ}
+Trong trường tĩnh, \eqref{eq:PNF_1_6} rút gọn thành 4 phương trình Poisson:
+\[
+\nabla^2 V = -\frac{\rho}{\epsilon_0}, \ \nabla^2 \vec{A} = -\mu_0\vec{J},
+\]
+với nghiệm quen thuộc là
+\begin{equation}
+V(\vec{r}) = \frac{1}{4\pi\epsilon_0}\int \frac{\rho(\vec{r}')}{\lvert \vec{r} - \vec{r}' \rvert}dV', \ \vec{A}(\vec{r}) = \frac{\mu_0}{4\pi}\int \frac{\vec{J}(\vec{r}')}{\lvert \vec{r} - \vec{r}' \rvert}dV'. \label{eq:PNF_1_24}
+\end{equation}
+Trong trường không tĩnh, câu chuyện lúc này sẽ khác đi rất nhiều, mọi thông tin truyền đi đều mất một khoảng thời gian $t_r$ (được gọi là \textbf{thời gian trễ}) để đến được vị trí nhận tin.
+Giả sử ta đang ở vị trí $\vec{r}$, và nguồn phát ở vị trí $\vec{r}'$, thông tin mà ta nhận được vào thời điểm $t$ là thông tin mà nguồn phát ra vào thời điểm $t_r$.
+Vì khoảng cách mà thông tin (sóng điện từ) truyền đi là $\lvert \vec{r} - \vec{r}' \rvert$ với vận tốc ánh sáng $c$ nên thời gian trễ được tính là:
+\begin{equation}
+t_r = t - \frac{\lvert \vec{r} - \vec{r}' \rvert}{c}.
+\end{equation}
+Do đó, một cách khá tự nhiên để ta tổng quát hóa (\textbf{lưu ý, đây chỉ là suy đoán chứ không hề chặt chẽ về mặt toán học}) \eqref{eq:PNF_1_24} cho cả trường không tĩnh là
+\begin{equation}
+V(\vec{r}, t) = \frac{1}{4\pi\epsilon_0}\int \frac{\rho(\vec{r}', t_r)}{\lvert \vec{r} - \vec{r}' \rvert}dV', \ \vec{A}(\vec{r}, t) = \frac{\mu_0}{4\pi}\int \frac{\vec{J}(\vec{r}', t_r)}{\lvert \vec{r} - \vec{r}' \rvert}dV'. \label{eq:PNF_1_26}
+\end{equation}
+Trong đó $\rho(\vec{r}', t_r)$ là mật độ điện tích tại $\vec{r}'$ vào thời điểm $t_r$,
+giả sử ta đang đứng ở $\vec{r}$ và mật độ điện tích thay đổi, sự thay đổi này cần một khoảng thời gian $t - t_r$ để đến được vị trí $\vec{r}$ của ta.
+Do tích phân trong \eqref{eq:PNF_1_26} được lấy tại thời gian trễ $t_r$ nên ta gọi $V$ và $\vec{A}$ là các \textbf{thế trễ} (tiếng anh là \textbf{retarded potentials}).
+
+Mọi thứ cho đến hiện tại đều chỉ là những lập luận nghe rất hợp lý, tuy nhiên ta không chắc là điều ấy có đúng hay không.
+Thật ra như đã nói ở các phần trước, toàn bộ điện động lực học được đều quy về việc giải các phương trình sóng không thuần nhất, đó chính xác là các phương trình Maxwell trong Lorenz gauge.
+Do đó để chứng minh lập luận trên dẫn đến $V$ và $\vec{A}$ đúng thì ta cần chứng minh chúng thỏa các phương trình \eqref{eq:PNF_1_6} và thỏa điều kiện Lorenz gauge.
+Tại sao ta phải làm thế? Vì nếu ta áp dụng những lập luận trên cho các trường $\vec{E}$ và $\vec{B}$ thì sẽ không còn đúng nữa, tức
+\[
+\vec{E}(\vec{r}, t) \neq \frac{1}{4\pi\epsilon_0}\int \frac{\rho(\vec{r}', t_r)}{\lvert \vec{r} - \vec{r}' \rvert^3} (\vec{r} - \vec{r}')dV', \ \vec{B}(\vec{r}, t) \neq \frac{\mu_0}{4\pi}\int \frac{\vec{J}(\vec{r}', t_r) \times (\vec{r} - \vec{r}')}{\lvert \vec{r} - \vec{r}' \rvert^3}dV'.
+\]
+Ta sẽ chứng minh những suy đoán của ta ở trên là thỏa mãn các phương trình Maxwell trong Lorenz gauge.
+\begin{proof}
+        
+\end{proof}
