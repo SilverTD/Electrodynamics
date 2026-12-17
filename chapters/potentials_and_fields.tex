@@ -8,7 +8,7 @@ Trong chương này, ta sẽ đi tìm nghiệm tổng quát của hệ phương 
 \text{(iii)} &\quad \nabla \times \mathbf{E} = -\frac{\partial \mathbf{B}}{\partial t}, \\
 \text{(iv)} &\quad \nabla \times \mathbf{B} = \mu_0 \vec{J} + \mu_0\epsilon_0\frac{\partial \mathbf{E}}{\partial t}.
 \end{align}
-Trong đó $\rho(\vec{r}, t)$ và $\vec{J}(\vec{r}, t)$ là các nguồn sinh ra trường, các trường $\vec{E}(\vec{r}, t)$ và $\vec{B}(\vec{r}, t)$ sẽ là gì?
+Trong đó $\rho(\vec{r}, t)$ và $\vec{J}(\vec{r}, t)$ là các nguồn sinh ra các trường, khi đó $\vec{E}(\vec{r}, t)$ và $\vec{B}(\vec{r}, t)$ sẽ được tìm như nào?
 Trong trường hợp trường tĩnh, định luật Coulomb và định luật Bio-Savart sẽ cho ta câu trả lời.
 Tuy nhiên, ta muốn tìm được nghiệm trong cả trường hợp không tĩnh.
 
@@ -139,7 +139,7 @@ nơi mà toán tử d'Alembert là tổng quát hóa của toán tử Laplace, v
 Tương tự, phương trình sóng thuần nhất $\square^2f = 0$ có thể xem là phiên bản 4 chiều của phương trình Laplace.
 Trong Lorenz gauge, $V$ và $\vec{A}$ thỏa mãn \textbf{phương trình sóng không thuần nhất}.
 Từ đây về sau, ta chỉ sử dụng Lorenz gauge, và toàn bộ điện động lực học quy về bài toán \textit{giải phương trình sóng không thuần nhất với một nguồn phát nào đó}.
-\subsection{định luật lực Lorentz dưới dạng các thế}
+\subsection{Định luật lực Lorentz dưới dạng các thế}
 Ta sẽ biểu diễn định luật lực Lorentz thông qua các thế:
 \begin{equation}
 \vec{F} = \frac{d\vec{p}}{dt} = q(\vec{E} + \vec{v} \times \vec{B}) = q\left(-\nabla V - \frac{\partial\vec{A}}{\partial t} + \vec{v} \times (\nabla \times \vec{A})\right)
@@ -194,7 +194,7 @@ U_{vel} = q(V - \vec{v} \cdot \vec{A}).
 \end{equation}
 \section{Phân bố liên tục}
 \subsection{Các thế trễ}
-Trong trường tĩnh, \eqref{eq:PNF_1_6} rút gọn thành 4 phương trình Poisson:
+Trong trường tĩnh, các phương trình \eqref{eq:PNF_1_6} rút gọn thành 4 phương trình Poisson:
 \[
 \nabla^2 V = -\frac{\rho}{\epsilon_0}, \ \nabla^2 \vec{A} = -\mu_0\vec{J},
 \]
@@ -208,12 +208,12 @@ Vì khoảng cách mà thông tin (sóng điện từ) truyền đi là $\lvert 
 \begin{equation}
 t_r = t - \frac{\lvert \vec{r} - \vec{r}' \rvert}{c}.
 \end{equation}
-Do đó, một cách khá tự nhiên để ta tổng quát hóa (\textbf{lưu ý, đây chỉ là suy đoán chứ không hề chặt chẽ về mặt toán học}) \eqref{eq:PNF_1_24} cho cả trường không tĩnh là
+Do đó, một cách khá tự nhiên để ta tổng quát hóa (\textbf{lưu ý, đây chỉ là suy đoán chứ không hề chặt chẽ về mặt toán học}) \eqref{eq:PNF_1_24} cho cả trường không tĩnh là \footnote{Ở đây đáng lẽ ta còn cần phải chứng minh đây là nghiệm duy nhất thỏa mãn phương trình sóng không thuần nhất với điều kiện biên là các thế tiến đến 0 khi tiến đến vô cùng. Trong trường tĩnh, ta đã chứng minh được tính duy nhất nghiệm của phương trình Poisson. Tham khảo thêm ở \href{https://farside.ph.utexas.edu/teaching/jk1/Electromagnetism/node7.html}{Richard Fitzpatrick 2014-06-27}}
 \begin{equation}
 V(\vec{r}, t) = \frac{1}{4\pi\epsilon_0}\int \frac{\rho(\vec{r}', t_r)}{\lvert \vec{r} - \vec{r}' \rvert}dV', \ \vec{A}(\vec{r}, t) = \frac{\mu_0}{4\pi}\int \frac{\vec{J}(\vec{r}', t_r)}{\lvert \vec{r} - \vec{r}' \rvert}dV'. \label{eq:PNF_1_26}
 \end{equation}
 Trong đó $\rho(\vec{r}', t_r)$ là mật độ điện tích tại $\vec{r}'$ vào thời điểm $t_r$,
-giả sử ta đang đứng ở $\vec{r}$ và mật độ điện tích thay đổi, sự thay đổi này cần một khoảng thời gian $t - t_r$ để đến được vị trí $\vec{r}$ của ta.
+để minh họa, giả sử ta đang đứng ở $\vec{r}$ và mật độ điện tích thay đổi, sự thay đổi này cần một khoảng thời gian $t - t_r$ để đến được vị trí $\vec{r}$ của ta.
 Do tích phân trong \eqref{eq:PNF_1_26} được lấy tại thời gian trễ $t_r$ nên ta gọi $V$ và $\vec{A}$ là các \textbf{thế trễ} (tiếng anh là \textbf{retarded potentials}).
 
 Mọi thứ cho đến hiện tại đều chỉ là những lập luận nghe rất hợp lý, tuy nhiên ta không chắc là điều ấy có đúng hay không.
@@ -225,5 +225,48 @@ Tại sao ta phải làm thế? Vì nếu ta áp dụng những lập luận tr�
 \]
 Ta sẽ chứng minh những suy đoán của ta ở trên là thỏa mãn các phương trình Maxwell trong Lorenz gauge.
 \begin{proof}
-        
+Để cho đỡ rối, ta đặt $\rs = \lvert \vec{r} - \vec{r}' \rvert$ và $\hat{\rsb} = (\vec{r} - \vec{r}')/\lvert \vec{r} - \vec{r}' \rvert$.
+
+Trước hết ta đi tính laplacian của điện thế $V$
+\begin{equation}
+\begin{aligned}
+\nabla V & = \frac{1}{4\pi\epsilon_0}\int \nabla\left(\frac{\rho(\vec{r}', t_r)}{\rs}\right)dV' \\
+& = \frac{1}{4\pi\epsilon_0}\left[\int \frac{1}{\rs} \nabla\rho\left(\vec{r}', t_r\right)dV' + \int \rho\left(\vec{r}', t_r\right) \nabla\left(\frac{1}{\rs}\right) dV' \right].
+\end{aligned}
+\end{equation}
+Mà ta có
+\begin{equation}
+\begin{aligned}
+\nabla\rho(\vec{r}', t_r) & = \frac{\partial \rho}{\partial \vec{r}} = \frac{\partial \rho}{\partial t_r}\frac{\partial t_r}{\partial \vec{r}} = \frac{\partial \rho}{\partial t_r}\nabla t_r \\
+& = \frac{\partial \rho}{\partial t}\nabla t_r = -\frac{1}{c}\frac{\partial \rho}{\partial t}\nabla \rs,
+\end{aligned}
+\end{equation}
+vì
+\[
+\frac{\partial \rho}{\partial t} = \frac{\partial \rho}{\partial t_r}\frac{\partial t_r}{\partial t} = \frac{\partial \rho}{\partial t_r}.
+\]
+Mặt khác $\nabla \rs = \hat{\rsb}, \ \nabla(1/\rs) = -\hat{\rsb}/\rs^2$.
+\begin{equation}
+\implies \nabla V = \frac{1}{4\pi\epsilon_0}\int \left[\frac{-\dot{\rho}}{c}\frac{\hat{\rsb}}{\rs} - \rho \frac{\hat{\rsb}}{\rs^2}\right]dV',
+\end{equation}
+lấy divergence hai vế
+\[
+\begin{aligned}
+\nabla \cdot (\nabla V) & = \frac{1}{4\pi\epsilon_0}\int\left[\nabla \cdot \left(\frac{-\dot{\rho}}{c}\frac{\hat{\rsb}}{\rs}\right) + \nabla \cdot \left(- \rho \frac{\hat{\rsb}}{\rs^2}\right)\right]dV' \\
+& = \frac{1}{4\pi\epsilon_0}\int\left[-\nabla \cdot \left(\frac{\hat{\rsb}}{\rs}\right)\frac{\dot{\rho}}{c} - \frac{1}{c}\nabla(\dot{\rho}) \cdot \frac{\hat{\rsb}}{\rs} - \nabla \cdot \left(\frac{\hat{\rsb}}{\rs^2}\right)\rho - \nabla \rho \cdot \frac{\hat{\rsb}}{\rs^2}\right]dV'.
+\end{aligned}
+\]
+Lại có
+\[
+\nabla\dot{\rho} = -\frac{1}{c}\ddot{\rho}\hat{\rsb}, \ \nabla \cdot \left(\frac{\hat{\rsb}}{\rs^2}\right) = 4\pi\delta^3(\rsb).
+\]
+Thay vào bên trên và ta có được
+\[
+\begin{aligned}
+\nabla^2V & = \frac{1}{4\pi\epsilon_0}\int \left[\frac{\ddot{\rho}}{c^2 \rs} - \rho 4\pi \delta^3(\rsb)\right]dV' \\
+& = \frac{1}{c^2}\frac{\partial^2}{\partial t^2}\left(\frac{1}{4\pi\epsilon_0}\int \frac{\rho(\vec{r}', t_r)}{\rs}dV'\right) - \int \frac{\rho(\vec{r}', t_r)}{\epsilon_0} \delta^3(\vec{r} - \vec{r}')dV' \\
+& = \frac{1}{c^2}\frac{\partial^2 V}{\partial t^2} - \frac{\rho(\vec{r}, t)}{\epsilon_0}.
+\end{aligned}
+\]
+Hay $\square^2 V  = -\rho/\epsilon_0$.
 \end{proof}
