@@ -270,3 +270,82 @@ Thay vào bên trên và ta có được
 \]
 Hay $\square^2 V  = -\rho/\epsilon_0$.
 \end{proof}
+\section{Điện tích điểm}
+\subsection{Phương trình Liénard-Wiechert}
+Ở phần này, ta sẽ đi tính các thế $V(\vec{r}, t)$ và $\vec{A}(\vec{r}, t)$ đối với một điện tích điểm $q$ chuyển động trên một quỹ đạo xác định
+\begin{equation}
+\vec{w}(t) \equiv \text{vị trí của điện tích q tại thời điểm t}.
+\end{equation}
+Nếu ta xem kết quả tích phân của phương trình \eqref{eq:PNF_1_26}
+\begin{equation}
+V(\vec{r}, t) = \frac{1}{4\pi\epsilon_0}\int\frac{\rho(\vec{r}', t_r)}{\rs} dV'
+\end{equation}
+một cách ngây thơ như sau
+\[
+\frac{1}{4\pi\epsilon_0}\frac{q}{\rs}
+\]
+giống như ở trường tĩnh, nhưng khoảng cách $\rs$ bây giờ là \textit{khoảng cách trễ} (tiếng anh là \textit{retarded position}) của điện tích.
+Nhưng cách này sai, thật ra đem $\rs$ ra khỏi dấu tích phân vẫn đúng nhưng
+\begin{equation}
+\int \rho(\vec{r}', t_r)dV', \label{eq:PNF_1_32}
+\end{equation}
+không bằng với điện tích của hạt.
+Đối với một hạt với kích thước hữu hạn, dù nhỏ đến đâu, thì do sự trễ trong \eqref{eq:PNF_1_32}
+dẫn đến một hệ số $(1 - \hat{\rsb} \cdot \vec{v}/c)^{-1}$, trong đó $\vec{v}$ là vận tốc của hạt tại thời điểm trễ:
+\begin{equation}
+\int \rho(\vec{r}', t_r)dV' = \frac{q}{1 - \hat{\rsb} \cdot \vec{v}/c}.
+\end{equation}
+\begin{proof}
+Đây là một hiệu ứng thuần túy hình học.
+Có thể bạn không để ý, sự thật là khi ta nhìn một con tàu đang chạy hướng về ta
+thì con tàu trông có vẻ "dài" hơn chiều dài thật sự của nó,
+bởi vì ánh sáng từ đuôi tàu được phát ra sớm hơn ánh sáng phát ra từ đầu tàu mà ta nhận được \footnote{Để có thể quan sát được chiều dài của tàu, ánh sáng từ đuôi tàu và ánh sáng từ đầu tàu phải đến mắt cùng một lúc. Do đó ánh sáng từ đuôi tàu và đầu tàu không thể phát ra cùng một lúc, ánh sáng từ đuôi tàu được phát ra sớm hơn.}.
+Khoảng thời gian mà ánh sáng phát ra từ đuôi tàu đi đến được đầu tàu với khoảng cách $L'$, thì tàu đã di chuyển được một khoảng $L' - L$:
+\[
+\frac{L'}{c} = \frac{L' - L}{v} \implies L' = \frac{L}{1 - v/c}.
+\]
+Vì thế chiều dài của con tàu mà ta quan sát luôn dài hơn bởi một hệ số $(1 - v/c)^{-1}$.
+Ngược lại, một con tàu đang đi ra khỏi ta sẽ trông ngắn hơn bởi một hệ số $(1 + v/c)^{-1}$.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{images/10.6.png}
+\end{figure}
+Về mặt tổng quát, nếu vận tốc của con tàu tạo thành một góc $\theta$ với đường quan sát của ta.
+Khoảng cách mà ánh sáng từ đuôi tàu phải đi được để đến đầu tàu cùng lúc với ánh sáng được phát ra từ đầu tàu lúc này là $L'\cos\theta$. Trong khoảng thời gian $L'\cos\theta/c$ thì đoàn tàu đã đi được một khoảng $L' - L$:
+\[
+\frac{L'\cos\theta}{c} = \frac{L' - L}{v} \implies L' = \frac{L}{1 - v\cos\theta/c}.
+\]
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{images/10.7.png}
+\end{figure}
+Hiệu ứng này không ảnh hưởng đến các cạnh vuông góc với phương chuyển động (chiều cao và chiều rộng của tàu).
+Thể tích của tàu quan sát được so với thể tích thực của tàu là
+\begin{equation}
+\tau' = \frac{\tau}{1 - \hat{\rsb}\cdot\vec{v}/c},
+\end{equation}
+trong đó $\hat{\rsb}$ là vector đơn vị từ tàu cho đến người quan sát.
+Thế điều này liên quan gì đến thế mà ta đang tính ? Đấy là vì mật độ điện tích cũng sẽ thay đổi
+\begin{equation}
+\int \rho(\vec{r}', t_r)dV' \to \int\rho(\vec{r}', t_r)\frac{dV'}{1 - \hat{\rsb}\cdot\vec{v}/c}.
+\end{equation}
+Và đó là lí do xuất hiện hệ số $(1 - \hat{\rsb}\cdot\vec{v}/c)^{-1}$, có thể thấy cách này khó hình dung và được chặt chẽ lắm,
+ta sẽ chứng minh nó bằng một cách chặt chẽ hơn sau.
+\end{proof}
+Đối với điện tích, thời gian trễ được xác định bởi phương trình sau
+\begin{equation}
+\lvert \vec{r} - \vec{w}(t_r) \rvert = c(t - t_r),
+\end{equation}
+trong đó vế trái là khoảng cách để thông tin truyền đến vị trí $\vec{r}$, và $t - t_r$ là khoảng thời gian để thông tin đến.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{images/10.8.png}
+\end{figure}
+Cần lưu ý rằng tại bất kỳ thời điểm $t$ cụ thể nào, trên quỹ đạo chỉ có tối đa một điểm là "đang kết nối" với $\vec{r}$,
+nói cách khác chỉ có tối đa một điểm mà nó phát ra thông tin tại thời điểm $t_r$ và thông tin truyền đến $\vec{r}$ vào đúng thời điểm $t$.
+Giả sử tồn tại 2 điểm trên quỹ đạo, với thời gian trễ lần lượt là $t_1$ và $t_2$:
+\[
+\rs_1 = c(t - t_1), \ \rs_2 = c(t - t_2).
+\]
+Thì khi đó $\rs_1 - \rs_2 = c(t_2 - t_1)$, vậy vận tốc trung bình theo phương $\hat{\rsb}$ (dùng hệ tọa độ cầu với gốc tọa độ được đặt tại $\vec{r}$ chẳng hạn) bằng vận tốc ánh sáng $c$.
+Điều này vô lý, vì bất kỳ hạt mang điện nào cũng không thể di chuyển với vận tốc ánh sáng, do đó chỉ tồn tại 1 điểm thỏa mãn.
